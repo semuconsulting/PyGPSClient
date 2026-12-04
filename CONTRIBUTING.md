@@ -6,7 +6,7 @@ If you're intending to make significant changes, please raise them in the [Discu
 
 Being one of our contributors, you agree and confirm that:
 
-* The work is all your own. For the avoidance of doubt, this means **no AI coding agents such as Copilot** without clear attribution.
+* The work is all your own. For the avoidance of doubt, this means **no LLM (AI) coding agents such as Claude or Copilot** without clear attribution. I am happy to accept LLM advisories but would ask that you provide the **FULL UNREDACTED TRANSCRIPT** of the interaction.
 * Your work will be distributed under a BSD 3-Clause License once your pull request is merged.
 * You submitted work fulfils or mostly fulfils our styles and standards.
 
