@@ -2,14 +2,13 @@
 # Copyright (C) 2026 Steve Smith <semuadmin@semuconsulting.com>
 # This file is distributed under the same license as the PyGPSClient
 # project.
-# MACHINE TRANSLATION USING MYMEMORY, 2026.
-# APOLOGIES TO ALL CHINESE SPEAKERS!
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: PyGPSClient VERSION\n"
 "Report-Msgid-Bugs-To: semuadmin@semuconsulting.com\n"
-"POT-Creation-Date: 2026-11-20 14:59+0000\n"
+"POT-Creation-Date: 2026-12-20 09:49+0000\n"
 "PO-Revision-Date: 2026-11-20 15:06+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -18,53 +17,55 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: src/pygpsclient/about_dialog.py:83
+#: src/pygpsclient/about_dialog.py:84
 msgid "Function unavailable under Homebrew"
 msgstr "该功能在 Homebrew 下不可用"
 
-#: src/pygpsclient/about_dialog.py:85
+#: src/pygpsclient/about_dialog.py:86
 msgid ""
 "PyGPSClient is a free, open-source GNSS diagnostic and configuration "
 "application written entirely by human volunteers in Python and tkinter. "
 "It supports NMEA, UBX, SBF, UNI, QGC, RTCM3, NTRIP, SPARTN & RINEX "
 "protocols."
-msgstr "PyGPSClient 是一款免费的开源 GNSS 诊断和配置应用程序，完全由人类志愿者使用 Python 和 tkinter 编写。它支持 NMEA、UBX、SBF、UNI、QGC、RTCM3、NTRIP、SPARTN 和 RINEX 协议。"
+msgstr ""
+"PyGPSClient 是一款免费的开源 GNSS 诊断和配置应用程序，完全由人类志愿者使用 Python 和 tkinter 编写。它支持 "
+"NMEA、UBX、SBF、UNI、QGC、RTCM3、NTRIP、SPARTN 和 RINEX 协议。"
 
-#: src/pygpsclient/about_dialog.py:173
+#: src/pygpsclient/about_dialog.py:174
 msgid "Check on startup"
 msgstr "启动时检查"
 
-#: src/pygpsclient/about_dialog.py:237
+#: src/pygpsclient/about_dialog.py:238
 msgid "Refreshing System Info..."
 msgstr "正在刷新系统信息……"
 
-#: src/pygpsclient/about_dialog.py:253
+#: src/pygpsclient/about_dialog.py:254
 msgid "Refresh System Info"
 msgstr "刷新系统信息"
 
-#: src/pygpsclient/about_dialog.py:269
+#: src/pygpsclient/about_dialog.py:270
 msgid "Update Python Application Package(s)"
 msgstr "更新 Python 应用程序包"
 
-#: src/pygpsclient/about_dialog.py:331 src/pygpsclient/app.py:1174
+#: src/pygpsclient/about_dialog.py:332 src/pygpsclient/app.py:1171
 msgid "In-app update not available under Homebrew. Use terminal."
 msgstr "Homebrew 下不支持应用内更新。请使用终端。"
 
-#: src/pygpsclient/about_dialog.py:335 src/pygpsclient/app.py:1178
+#: src/pygpsclient/about_dialog.py:336 src/pygpsclient/app.py:1175
 msgid "Updating application..."
 msgstr "正在更新应用程序"
 
-#: src/pygpsclient/about_dialog.py:338 src/pygpsclient/app.py:1207
+#: src/pygpsclient/about_dialog.py:339 src/pygpsclient/app.py:1204
 msgid "Application updated. Close and Restart"
 msgstr "应用程序已更新。请关闭并重新启动"
 
-#: src/pygpsclient/about_dialog.py:340 src/pygpsclient/app.py:1211
+#: src/pygpsclient/about_dialog.py:341 src/pygpsclient/app.py:1208
 msgid "Error updating application"
 msgstr "更新应用程序时出错"
 
-#: src/pygpsclient/about_dialog.py:362
+#: src/pygpsclient/about_dialog.py:363
 msgid "Application Update(s) Available"
 msgstr "有可用的应用程序更新"
 
@@ -100,11 +101,16 @@ msgstr "已到达文件末尾"
 msgid "Inactivity timeout"
 msgstr "闲置超时"
 
-#: src/pygpsclient/app.py:930
+#: src/pygpsclient/app.py:855
+#, fuzzy
+msgid "Error sending to device"
+msgstr "已向设备发送  条命令"
+
+#: src/pygpsclient/app.py:927
 msgid " CTRL-U to update."
 msgstr "按 Ctrl-U 更新。"
 
-#: src/pygpsclient/app.py:933
+#: src/pygpsclient/app.py:930
 #, python-brace-format
 msgid "Newer version of {} available: {}.{}"
 msgstr "有更新版本的{}可用：{}。{}"
@@ -169,11 +175,11 @@ msgstr "重启应用"
 msgid "utc:"
 msgstr "utc:"
 
-#: src/pygpsclient/banner_frame.py:142 src/pygpsclient/banner_frame.py:436
+#: src/pygpsclient/banner_frame.py:142 src/pygpsclient/banner_frame.py:452
 msgid "latitude:"
 msgstr "纬度:"
 
-#: src/pygpsclient/banner_frame.py:145 src/pygpsclient/banner_frame.py:437
+#: src/pygpsclient/banner_frame.py:145 src/pygpsclient/banner_frame.py:453
 msgid "longitude:"
 msgstr "经度:"
 
@@ -181,43 +187,43 @@ msgstr "经度:"
 msgid "fix:"
 msgstr "修理:"
 
-#: src/pygpsclient/banner_frame.py:167 src/pygpsclient/banner_frame.py:438
+#: src/pygpsclient/banner_frame.py:168 src/pygpsclient/banner_frame.py:454
 msgid "height above mean sea level:"
 msgstr "高于平均海平面的高度:"
 
-#: src/pygpsclient/banner_frame.py:171 src/pygpsclient/banner_frame.py:439
+#: src/pygpsclient/banner_frame.py:175 src/pygpsclient/banner_frame.py:455
 msgid "height above ellipsoid:"
 msgstr "椭球面以上的高度:"
 
-#: src/pygpsclient/banner_frame.py:178
+#: src/pygpsclient/banner_frame.py:182
 msgid "speed:"
 msgstr "速度:"
 
-#: src/pygpsclient/banner_frame.py:181
+#: src/pygpsclient/banner_frame.py:186
 msgid "course over ground:"
 msgstr "地面路线:"
 
-#: src/pygpsclient/banner_frame.py:184
+#: src/pygpsclient/banner_frame.py:193
 msgid "satellites in view:"
 msgstr "可见卫星:"
 
-#: src/pygpsclient/banner_frame.py:187
+#: src/pygpsclient/banner_frame.py:200
 msgid "satellites in position:"
 msgstr "在位卫星:"
 
-#: src/pygpsclient/banner_frame.py:190
+#: src/pygpsclient/banner_frame.py:206
 msgid "pdop:"
 msgstr "PDOP:"
 
-#: src/pygpsclient/banner_frame.py:193
+#: src/pygpsclient/banner_frame.py:209
 msgid "accuracy:"
 msgstr "准确度:"
 
-#: src/pygpsclient/banner_frame.py:197
+#: src/pygpsclient/banner_frame.py:213
 msgid "correction:"
 msgstr "更正:"
 
-#: src/pygpsclient/banner_frame.py:439
+#: src/pygpsclient/banner_frame.py:455
 msgid "separation:"
 msgstr "分离:"
 
@@ -225,7 +231,9 @@ msgstr "分离:"
 msgid ""
 "Map out of bounds\n"
 "Try increasing zoom level"
-msgstr "地图超出边界\n请尝试放大地图"
+msgstr ""
+"地图超出边界\n"
+"请尝试放大地图"
 
 #: src/pygpsclient/canvas_map.py:255
 msgid "No custom map available for unknown"
@@ -255,19 +263,25 @@ msgstr "无连接"
 msgid ""
 "Unable to display map.\n"
 "MQAPIKEY not found or invalid"
-msgstr "无法显示地图。\n未找到 MQAPIKEY 或 MQAPIKEY 无效"
+msgstr ""
+"无法显示地图。\n"
+"未找到 MQAPIKEY 或 MQAPIKEY 无效"
 
 #: src/pygpsclient/canvas_map.py:393
 msgid ""
 "Unable to display map.\n"
 "No satellite fix."
-msgstr "无法显示地图。\n没有卫星定位。"
+msgstr ""
+"无法显示地图。\n"
+"没有卫星定位。"
 
 #: src/pygpsclient/canvas_map.py:428
 msgid ""
 "Unable to display map.\n"
 "Check internet connection."
-msgstr "无法显示地图。\n请检查互联网连接。"
+msgstr ""
+"无法显示地图。\n"
+"请检查互联网连接。"
 
 #: src/pygpsclient/canvas_map.py:431
 #, python-brace-format
@@ -275,7 +289,10 @@ msgid ""
 "Unable to display map.\n"
 "Bad HTTP response: {}.\n"
 "Check MQAPIKEY.\n"
-msgstr "无法显示地图。\nHTTP 响应有误：{}。\n请检查 MQAPIKEY。\n"
+msgstr ""
+"无法显示地图。\n"
+"HTTP 响应有误：{}。\n"
+"请检查 MQAPIKEY。\n"
 
 #: src/pygpsclient/chart_frame.py:640
 msgid "Contents of chart copied to clipboard"
@@ -320,11 +337,11 @@ msgstr "因用户标签匹配而暂停:"
 msgid "lines copied to clipboard"
 msgstr "行已复制到剪贴板"
 
-#: src/pygpsclient/dynamic_config_frame.py:190
+#: src/pygpsclient/dynamic_config_frame.py:184
 msgid "NMEA Command Configuration"
 msgstr "NMEA 命令配置"
 
-#: src/pygpsclient/dynamic_config_frame.py:192
+#: src/pygpsclient/dynamic_config_frame.py:186
 msgid "UBX Legacy Command Configuration"
 msgstr "UBX 传统命令配置"
 
@@ -332,75 +349,75 @@ msgstr "UBX 传统命令配置"
 msgid "Config File"
 msgstr "配置文件"
 
-#: src/pygpsclient/globals.py:79
+#: src/pygpsclient/globals.py:87
 msgid "App Configuration"
 msgstr "系统配置"
 
-#: src/pygpsclient/globals.py:80 src/pygpsclient/menu_bar.py:121
+#: src/pygpsclient/globals.py:88 src/pygpsclient/menu_bar.py:121
 msgid "About PyGPSClient"
 msgstr "关于 PyGPSClient"
 
-#: src/pygpsclient/globals.py:81
+#: src/pygpsclient/globals.py:89
 msgid "GPX Track Viewer"
 msgstr "GPX 轨迹查看器"
 
-#: src/pygpsclient/globals.py:82
+#: src/pygpsclient/globals.py:90
 msgid "Import Custom Map"
 msgstr "导入自定义地图"
 
-#: src/pygpsclient/globals.py:83
+#: src/pygpsclient/globals.py:91
 msgid "NMEA Configuration"
 msgstr "NMEA 配置"
 
-#: src/pygpsclient/globals.py:84
+#: src/pygpsclient/globals.py:92
 msgid "NTRIP Configuration"
 msgstr "NTRIP 配置"
 
-#: src/pygpsclient/globals.py:85
+#: src/pygpsclient/globals.py:93
 msgid "Configuration Command Recorder"
 msgstr "配置命令记录器"
 
-#: src/pygpsclient/globals.py:86
+#: src/pygpsclient/globals.py:94
 msgid "RINEX Conversion (BETA)"
 msgstr "RINEX 转换（测试版）"
 
-#: src/pygpsclient/globals.py:87
+#: src/pygpsclient/globals.py:95
 msgid "Server Configuration"
 msgstr "服务器配置"
 
-#: src/pygpsclient/globals.py:88
+#: src/pygpsclient/globals.py:96
 msgid "Settings"
 msgstr "设置"
 
-#: src/pygpsclient/globals.py:89
+#: src/pygpsclient/globals.py:97
 msgid "TTY Configuration"
 msgstr "TTY 配置"
 
-#: src/pygpsclient/globals.py:90
+#: src/pygpsclient/globals.py:98
 msgid "UBX Configuration"
 msgstr "UBX 配置"
 
-#: src/pygpsclient/globals.py:91
+#: src/pygpsclient/globals.py:99
 msgid "UBX Legacy Configuration"
 msgstr "UBX 传统配置"
 
-#: src/pygpsclient/globals.py:144
+#: src/pygpsclient/globals.py:152
 msgid "Confirm Command"
 msgstr "确认命令"
 
-#: src/pygpsclient/globals.py:145
+#: src/pygpsclient/globals.py:153
 msgid "Are you sure?"
 msgstr "你確定嗎？"
 
-#: src/pygpsclient/globals.py:261
+#: src/pygpsclient/globals.py:269
 msgid "N/A"
 msgstr "不适用"
 
-#: src/pygpsclient/globals.py:263
+#: src/pygpsclient/globals.py:271 src/pygpsclient/nmea_config_dialog.py:116
 msgid "Not connected"
 msgstr "未连接"
 
-#: src/pygpsclient/globals.py:280
+#: src/pygpsclient/globals.py:288
 msgid "Select Directory"
 msgstr "选择路径"
 
@@ -597,224 +614,228 @@ msgstr "連接到"
 msgid "Disconnected"
 msgstr "已中斷連線"
 
-#: src/pygpsclient/recorder_dialog.py:311
+#: src/pygpsclient/recorder_dialog.py:310
 msgid "Loading commands..."
 msgstr "正在加载命令……"
 
-#: src/pygpsclient/recorder_dialog.py:323
+#: src/pygpsclient/recorder_dialog.py:322
 msgid "ERROR parsing "
 msgstr "错误分析"
 
-#: src/pygpsclient/recorder_dialog.py:330
+#: src/pygpsclient/recorder_dialog.py:329
 msgid " Commands loaded from "
 msgstr "命令加载自"
 
-#: src/pygpsclient/recorder_dialog.py:424
+#: src/pygpsclient/recorder_dialog.py:423
 msgid "Nothing to save"
 msgstr "没有保存"
 
-#: src/pygpsclient/recorder_dialog.py:436
+#: src/pygpsclient/recorder_dialog.py:435
 msgid "Saving commands..."
 msgstr "正在保存命令……"
 
-#: src/pygpsclient/recorder_dialog.py:444
+#: src/pygpsclient/recorder_dialog.py:443
 msgid " commands saved to "
 msgstr "命令已保存至"
 
-#: src/pygpsclient/recorder_dialog.py:457
+#: src/pygpsclient/recorder_dialog.py:456
 msgid "Nothing to send"
 msgstr "没有要发送的内容"
 
-#: src/pygpsclient/recorder_dialog.py:472
+#: src/pygpsclient/recorder_dialog.py:471
 msgid " commands sent to device"
 msgstr "已向设备发送  条命令"
 
-#: src/pygpsclient/recorder_dialog.py:491
+#: src/pygpsclient/recorder_dialog.py:490
 msgid "started"
 msgstr "已开始"
 
-#: src/pygpsclient/recorder_dialog.py:491
+#: src/pygpsclient/recorder_dialog.py:490
 msgid "stopped"
 msgstr "已停止"
 
-#: src/pygpsclient/recorder_dialog.py:492
+#: src/pygpsclient/recorder_dialog.py:491
 msgid "Recording "
 msgstr "收音"
 
-#: src/pygpsclient/recorder_dialog.py:504
+#: src/pygpsclient/recorder_dialog.py:503
 msgid "Stop recording first"
 msgstr "请先停止录制"
 
-#: src/pygpsclient/recorder_dialog.py:508
+#: src/pygpsclient/recorder_dialog.py:507
 msgid "Nothing to import"
 msgstr "没有什么可以导入"
 
-#: src/pygpsclient/recorder_dialog.py:512
+#: src/pygpsclient/recorder_dialog.py:511
 msgid "Enter preset description, then click Save "
 msgstr "输入预设描述，然后点击“保存”"
 
-#: src/pygpsclient/recorder_dialog.py:549
+#: src/pygpsclient/recorder_dialog.py:548
 msgid " commands imported as "
 msgstr "导入的命令为"
 
-#: src/pygpsclient/recorder_dialog.py:551
+#: src/pygpsclient/recorder_dialog.py:550
 msgid " presets"
 msgstr "预置"
 
-#: src/pygpsclient/recorder_dialog.py:556
+#: src/pygpsclient/recorder_dialog.py:555
 msgid "Recorded commands must be of same type"
 msgstr "记录的命令必须是同一类型"
 
-#: src/pygpsclient/recorder_dialog.py:573
+#: src/pygpsclient/recorder_dialog.py:572
 msgid "Nothing to undo"
 msgstr "没有可以撤销的了。"
 
-#: src/pygpsclient/recorder_dialog.py:579
+#: src/pygpsclient/recorder_dialog.py:578
 msgid "Last command undone"
 msgstr "已撤消上一个命令"
 
-#: src/pygpsclient/recorder_dialog.py:593
+#: src/pygpsclient/recorder_dialog.py:592
 msgid "Nothing to delete"
 msgstr "无需清理"
 
-#: src/pygpsclient/recorder_dialog.py:597
+#: src/pygpsclient/recorder_dialog.py:596
 msgid " commands deleted"
 msgstr "已删除  个命令"
 
-#: src/pygpsclient/recorder_dialog.py:634
+#: src/pygpsclient/recorder_dialog.py:633
 msgid "RECORDING"
 msgstr "记录"
 
-#: src/pygpsclient/recorder_dialog.py:655
+#: src/pygpsclient/recorder_dialog.py:654
 msgid "Unknown device"
 msgstr "未知的设备"
 
-#: src/pygpsclient/rinex_dialog.py:189
+#: src/pygpsclient/rinex_dialog.py:190
 msgid "GNSS Binary Data Log File:"
 msgstr "GNSS 二进制数据日志文件:"
 
-#: src/pygpsclient/rinex_dialog.py:228
+#: src/pygpsclient/rinex_dialog.py:229
 msgid "RINEX Version:"
 msgstr "RINEX 版本:"
 
 #: src/pygpsclient/rinex_dialog.py:240
+msgid "Exponent Format:"
+msgstr "指数格式:"
+
+#: src/pygpsclient/rinex_dialog.py:252
 msgid "RINEX Output File Types and Data Sources:"
 msgstr "RINEX 输出文件类型和数据源:"
 
-#: src/pygpsclient/rinex_dialog.py:290
+#: src/pygpsclient/rinex_dialog.py:302
 msgid "GNSS Constellations:"
 msgstr "GNSS 星座:"
 
-#: src/pygpsclient/rinex_dialog.py:354
+#: src/pygpsclient/rinex_dialog.py:366
 msgid "Observation Codes (comma-separated, blank for ALL):"
 msgstr "观察代码（以逗号分隔，留空表示“全部”）:"
 
-#: src/pygpsclient/rinex_dialog.py:364
+#: src/pygpsclient/rinex_dialog.py:376
 msgid "Satellite (PRN) Codes (comma-separated, blank for ALL):"
 msgstr "卫星 (PRN) 代码（以逗号分隔，留空表示全部）:"
 
-#: src/pygpsclient/rinex_dialog.py:379
+#: src/pygpsclient/rinex_dialog.py:391
 msgid "Output files and process counts:"
 msgstr "输出文件和处理计数:"
 
-#: src/pygpsclient/rinex_dialog.py:389
+#: src/pygpsclient/rinex_dialog.py:401
 msgid "Marker Number / Name / Type:"
 msgstr "标记编号/名称/类型:"
 
-#: src/pygpsclient/rinex_dialog.py:416
+#: src/pygpsclient/rinex_dialog.py:428
 msgid "Antenna Number / Type:"
 msgstr "天线编号/类型:"
 
-#: src/pygpsclient/rinex_dialog.py:433
+#: src/pygpsclient/rinex_dialog.py:445
 msgid "Antenna Delta H / E / D:"
 msgstr "天线Delta H / E / D:"
 
-#: src/pygpsclient/rinex_dialog.py:457
+#: src/pygpsclient/rinex_dialog.py:469
 msgid "Receiver Number / Name / Version:"
 msgstr "接收器编号/名称/版本:"
 
-#: src/pygpsclient/rinex_dialog.py:481
+#: src/pygpsclient/rinex_dialog.py:493
 msgid "Observer / Agency:"
 msgstr "观察员/机构:"
 
-#: src/pygpsclient/rinex_dialog.py:490
+#: src/pygpsclient/rinex_dialog.py:502
 msgid "Country Code:"
 msgstr "è®¾å®é»è®¤è´è°¢åçæ"
 
-#: src/pygpsclient/rinex_dialog.py:499
+#: src/pygpsclient/rinex_dialog.py:511
 msgid "Digital Object Identifier:"
 msgstr "Digital Object IdentifierQuery"
 
-#: src/pygpsclient/rinex_dialog.py:509
+#: src/pygpsclient/rinex_dialog.py:521
 msgid "License of Use:"
 msgstr "使用许可:"
 
-#: src/pygpsclient/rinex_dialog.py:519
+#: src/pygpsclient/rinex_dialog.py:531
 msgid "Station Metadata:"
 msgstr "站点元数据:"
 
-#: src/pygpsclient/rinex_dialog.py:529
+#: src/pygpsclient/rinex_dialog.py:541
 msgid "User Comments:"
 msgstr "用户备注: "
 
-#: src/pygpsclient/rinex_dialog.py:533
+#: src/pygpsclient/rinex_dialog.py:545
 msgid "Approximate Start Time of RTCM 3 Data:"
 msgstr "RTCM 3 数据的大致开始时间:"
 
-#: src/pygpsclient/rinex_dialog.py:763
+#: src/pygpsclient/rinex_dialog.py:777
 msgid "Processing"
 msgstr "工艺"
 
-#: src/pygpsclient/rinex_dialog.py:800
+#: src/pygpsclient/rinex_dialog.py:816
 msgid "Validating"
 msgstr "验证中"
 
-#: src/pygpsclient/rinex_dialog.py:812
+#: src/pygpsclient/rinex_dialog.py:828
 msgid "invalid; contains 0 records"
 msgstr "无效；包含 0 条记录"
 
-#: src/pygpsclient/rinex_dialog.py:817
+#: src/pygpsclient/rinex_dialog.py:833
 #, python-brace-format
 msgid "{} validated; {:,} records"
 msgstr "{}已验证；{:,}条记录"
 
-#: src/pygpsclient/rinex_dialog.py:886
+#: src/pygpsclient/rinex_dialog.py:902
 msgid "Invalid Parameters"
 msgstr "无效的参数"
 
-#: src/pygpsclient/rinex_dialog.py:899
+#: src/pygpsclient/rinex_dialog.py:916
 msgid "Select at least one RINEX output type"
 msgstr "请至少选择一种 RINEX 输出类型"
 
-#: src/pygpsclient/rinex_dialog.py:920
+#: src/pygpsclient/rinex_dialog.py:937
 msgid "Select at least one GNSS"
 msgstr "至少选择一个。"
 
-#: src/pygpsclient/rinex_dialog.py:1006
+#: src/pygpsclient/rinex_dialog.py:1024
 msgid "Conversion Failed"
 msgstr "兑换失败"
 
-#: src/pygpsclient/rinex_dialog.py:1039
+#: src/pygpsclient/rinex_dialog.py:1057
 msgid "Conversion successful"
 msgstr "转换成功"
 
-#: src/pygpsclient/rinex_dialog.py:1041
+#: src/pygpsclient/rinex_dialog.py:1059
 msgid "No usable information in input"
 msgstr "输入中没有可用信息"
 
-#: src/pygpsclient/rinex_dialog.py:1045
+#: src/pygpsclient/rinex_dialog.py:1063
 msgid "Output files and process counts"
 msgstr "输出文件和处理计数"
 
-#: src/pygpsclient/rinex_dialog.py:1049
+#: src/pygpsclient/rinex_dialog.py:1067
 msgid "Conversion cancelled"
 msgstr "转换已取消"
 
-#: src/pygpsclient/rinex_dialog.py:1051
+#: src/pygpsclient/rinex_dialog.py:1069
 msgid "No parsable records in input"
 msgstr "输入中没有可解析的记录"
 
-#: src/pygpsclient/rinex_dialog.py:1053
+#: src/pygpsclient/rinex_dialog.py:1071
 msgid "Conversion failed - see log"
 msgstr "转换失败 - 请参阅日志"
 
@@ -824,13 +845,15 @@ msgstr "已保存的端口"
 
 #: src/pygpsclient/serialconfig_frame.py:390
 msgid "USER-DEFINED PORT"
-msgstr "使用用户定义的本地端口 "% 1" 。"
+msgstr "使用用户定义的本地端口 \"% 1\" 。"
 
 #: src/pygpsclient/serverconfig_dialog.py:208
 msgid ""
 "Socket Server /\n"
 "NTRIP Caster   "
-msgstr "套接字服务器 /\nNTRIP Caster"
+msgstr ""
+"套接字服务器 /\n"
+"NTRIP Caster"
 
 #: src/pygpsclient/serverconfig_dialog.py:214
 msgid "Mode"
@@ -934,37 +957,49 @@ msgstr "数据库"
 msgid ""
 "UBX\n"
 "Config"
-msgstr "UBX\n配置"
+msgstr ""
+"UBX\n"
+"配置"
 
 #: src/pygpsclient/settings_child_frame.py:370
 msgid ""
 "UBX\n"
 "Legacy"
-msgstr "UBX\n旧版"
+msgstr ""
+"UBX\n"
+"旧版"
 
 #: src/pygpsclient/settings_child_frame.py:381
 msgid ""
 "NMEA\n"
 "Config"
-msgstr "NMEA\n配置"
+msgstr ""
+"NMEA\n"
+"配置"
 
 #: src/pygpsclient/settings_child_frame.py:393
 msgid ""
 "TTY\n"
 "Config"
-msgstr "TTY\n配置"
+msgstr ""
+"TTY\n"
+"配置"
 
 #: src/pygpsclient/settings_child_frame.py:405
 msgid ""
 "NTRIP\n"
 "Client"
-msgstr "NTRIP\n客户端"
+msgstr ""
+"NTRIP\n"
+"客户端"
 
 #: src/pygpsclient/settings_child_frame.py:417
 msgid ""
 "Server\n"
 "Config"
-msgstr "服务器\n配置"
+msgstr ""
+"服务器\n"
+"配置"
 
 #: src/pygpsclient/settings_child_frame.py:734
 msgid "Data logging enabled:"
@@ -1154,15 +1189,15 @@ msgstr "已发送 CFG-PRT POLL 消息"
 msgid "Preset UBX Configuration Commands"
 msgstr "预设UBX配置命令"
 
-#: src/pygpsclient/ubx_preset_frame.py:228
+#: src/pygpsclient/ubx_preset_frame.py:230
 msgid "Error"
 msgstr "错误"
 
-#: src/pygpsclient/ubx_preset_frame.py:241
+#: src/pygpsclient/ubx_preset_frame.py:243
 msgid "Preset command(s) acknowledged"
 msgstr "预设命令已确认"
 
-#: src/pygpsclient/ubx_preset_frame.py:245
+#: src/pygpsclient/ubx_preset_frame.py:247
 msgid "Preset command(s) rejected"
 msgstr "预设命令已被拒绝"
 
@@ -1170,7 +1205,9 @@ msgstr "预设命令已被拒绝"
 msgid ""
 "This receiver does not appear to\n"
 "support"
-msgstr "此接收器似乎不\n支持"
+msgstr ""
+"此接收器似乎不\n"
+"支持"
 
 #: src/pygpsclient/widget_frame.py:124
 msgid "Waiting for data"

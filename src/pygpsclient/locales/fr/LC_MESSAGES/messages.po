@@ -2,14 +2,13 @@
 # Copyright (C) 2026 Steve Smith <semuadmin@semuconsulting.com>
 # This file is distributed under the same license as the PyGPSClient
 # project.
-# MACHINE TRANSLATION USING MYMEMORY, 2026.
-# APOLOGIES TO ALL FRENCH SPEAKERS!
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: PyGPSClient VERSION\n"
 "Report-Msgid-Bugs-To: semuadmin@semuconsulting.com\n"
-"POT-Creation-Date: 2026-11-20 14:59+0000\n"
+"POT-Creation-Date: 2026-12-20 09:49+0000\n"
 "PO-Revision-Date: 2026-11-18 02:16+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -18,13 +17,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: src/pygpsclient/about_dialog.py:83
+#: src/pygpsclient/about_dialog.py:84
 msgid "Function unavailable under Homebrew"
 msgstr "Fonction non disponible sous Homebrew"
 
-#: src/pygpsclient/about_dialog.py:85
+#: src/pygpsclient/about_dialog.py:86
 msgid ""
 "PyGPSClient is a free, open-source GNSS diagnostic and configuration "
 "application written entirely by human volunteers in Python and tkinter. "
@@ -36,42 +35,42 @@ msgstr ""
 "tkinter. Il prend en charge les protocoles NMEA, UBX, SBF, UNI, QGC, "
 "RTCM3, NTRIP, SPARTN et RINEX."
 
-#: src/pygpsclient/about_dialog.py:173
+#: src/pygpsclient/about_dialog.py:174
 msgid "Check on startup"
 msgstr "Relever le courriel au démarrage"
 
-#: src/pygpsclient/about_dialog.py:237
+#: src/pygpsclient/about_dialog.py:238
 msgid "Refreshing System Info..."
 msgstr "Mise à jour des informations du système..."
 
-#: src/pygpsclient/about_dialog.py:253
+#: src/pygpsclient/about_dialog.py:254
 msgid "Refresh System Info"
 msgstr "Actualiser les informations du système"
 
-#: src/pygpsclient/about_dialog.py:269
+#: src/pygpsclient/about_dialog.py:270
 #, fuzzy
 msgid "Update Python Application Package(s)"
 msgstr "Mise à jour de l'application"
 
-#: src/pygpsclient/about_dialog.py:331 src/pygpsclient/app.py:1174
+#: src/pygpsclient/about_dialog.py:332 src/pygpsclient/app.py:1171
 msgid "In-app update not available under Homebrew. Use terminal."
 msgstr ""
 "La mise à jour intégrée à l’application n’est pas disponible sous "
 "Homebrew. Utilisez le terminal."
 
-#: src/pygpsclient/about_dialog.py:335 src/pygpsclient/app.py:1178
+#: src/pygpsclient/about_dialog.py:336 src/pygpsclient/app.py:1175
 msgid "Updating application..."
 msgstr "Mise à jour de l'application"
 
-#: src/pygpsclient/about_dialog.py:338 src/pygpsclient/app.py:1207
+#: src/pygpsclient/about_dialog.py:339 src/pygpsclient/app.py:1204
 msgid "Application updated. Close and Restart"
 msgstr "Application mise à jour. Fermer et redémarrer"
 
-#: src/pygpsclient/about_dialog.py:340 src/pygpsclient/app.py:1211
+#: src/pygpsclient/about_dialog.py:341 src/pygpsclient/app.py:1208
 msgid "Error updating application"
 msgstr "Erreur lors de la mise à jour de l'application"
 
-#: src/pygpsclient/about_dialog.py:362
+#: src/pygpsclient/about_dialog.py:363
 #, fuzzy
 msgid "Application Update(s) Available"
 msgstr "Application mise à jour. Fermer et redémarrer"
@@ -111,11 +110,16 @@ msgstr "Fin du fichier atteinte"
 msgid "Inactivity timeout"
 msgstr "Timeout d'inactivité"
 
-#: src/pygpsclient/app.py:930
+#: src/pygpsclient/app.py:855
+#, fuzzy
+msgid "Error sending to device"
+msgstr " commandes envoyées à l’appareil"
+
+#: src/pygpsclient/app.py:927
 msgid " CTRL-U to update."
 msgstr " CTRL-U pour mettre à jour."
 
-#: src/pygpsclient/app.py:933
+#: src/pygpsclient/app.py:930
 #, python-brace-format
 msgid "Newer version of {} available: {}.{}"
 msgstr "Une version plus récente de {} est disponible: {}.{}"
@@ -180,12 +184,12 @@ msgstr "Redémarrer l\\'application"
 msgid "utc:"
 msgstr "utc:"
 
-#: src/pygpsclient/banner_frame.py:142 src/pygpsclient/banner_frame.py:436
+#: src/pygpsclient/banner_frame.py:142 src/pygpsclient/banner_frame.py:452
 #, fuzzy
 msgid "latitude:"
 msgstr "lat:"
 
-#: src/pygpsclient/banner_frame.py:145 src/pygpsclient/banner_frame.py:437
+#: src/pygpsclient/banner_frame.py:145 src/pygpsclient/banner_frame.py:453
 msgid "longitude:"
 msgstr "lon:"
 
@@ -193,47 +197,47 @@ msgstr "lon:"
 msgid "fix:"
 msgstr "fix:"
 
-#: src/pygpsclient/banner_frame.py:167 src/pygpsclient/banner_frame.py:438
+#: src/pygpsclient/banner_frame.py:168 src/pygpsclient/banner_frame.py:454
 msgid "height above mean sea level:"
 msgstr "hnmm:"
 
-#: src/pygpsclient/banner_frame.py:171 src/pygpsclient/banner_frame.py:439
+#: src/pygpsclient/banner_frame.py:175 src/pygpsclient/banner_frame.py:455
 msgid "height above ellipsoid:"
 msgstr "hae:"
 
-#: src/pygpsclient/banner_frame.py:178
+#: src/pygpsclient/banner_frame.py:182
 msgid "speed:"
 msgstr "vitesse:"
 
-#: src/pygpsclient/banner_frame.py:181
+#: src/pygpsclient/banner_frame.py:186
 msgid "course over ground:"
 msgstr "parcours:"
 
-#: src/pygpsclient/banner_frame.py:184
+#: src/pygpsclient/banner_frame.py:193
 #, fuzzy
 msgid "satellites in view:"
 msgstr "siv:"
 
-#: src/pygpsclient/banner_frame.py:187
+#: src/pygpsclient/banner_frame.py:200
 #, fuzzy
 msgid "satellites in position:"
 msgstr "sip:"
 
-#: src/pygpsclient/banner_frame.py:190
+#: src/pygpsclient/banner_frame.py:206
 msgid "pdop:"
 msgstr "pdop:"
 
-#: src/pygpsclient/banner_frame.py:193
+#: src/pygpsclient/banner_frame.py:209
 #, fuzzy
 msgid "accuracy:"
 msgstr "pré:"
 
-#: src/pygpsclient/banner_frame.py:197
+#: src/pygpsclient/banner_frame.py:213
 #, fuzzy
 msgid "correction:"
 msgstr "corr:"
 
-#: src/pygpsclient/banner_frame.py:439
+#: src/pygpsclient/banner_frame.py:455
 msgid "separation:"
 msgstr "sép:"
 
@@ -349,11 +353,11 @@ msgstr "ARRÊT SUR LA CORRESPONDANCE DE L’ÉTIQUETTE UTILISATEUR:"
 msgid "lines copied to clipboard"
 msgstr "lignes copiées dans le presse-papiers"
 
-#: src/pygpsclient/dynamic_config_frame.py:190
+#: src/pygpsclient/dynamic_config_frame.py:184
 msgid "NMEA Command Configuration"
 msgstr "Configuration de la commande"
 
-#: src/pygpsclient/dynamic_config_frame.py:192
+#: src/pygpsclient/dynamic_config_frame.py:186
 msgid "UBX Legacy Command Configuration"
 msgstr "Configuration des commandes UBX Legacy"
 
@@ -361,76 +365,76 @@ msgstr "Configuration des commandes UBX Legacy"
 msgid "Config File"
 msgstr "Fichier de Configuration"
 
-#: src/pygpsclient/globals.py:79
+#: src/pygpsclient/globals.py:87
 msgid "App Configuration"
 msgstr "Configuration de l'application"
 
-#: src/pygpsclient/globals.py:80 src/pygpsclient/menu_bar.py:121
+#: src/pygpsclient/globals.py:88 src/pygpsclient/menu_bar.py:121
 #, fuzzy
 msgid "About PyGPSClient"
 msgstr "Bienvenue sur PyGPSClient"
 
-#: src/pygpsclient/globals.py:81
+#: src/pygpsclient/globals.py:89
 msgid "GPX Track Viewer"
 msgstr "Visualiseur de parcours GPX"
 
-#: src/pygpsclient/globals.py:82
+#: src/pygpsclient/globals.py:90
 msgid "Import Custom Map"
 msgstr "Importer une carte personnalisée"
 
-#: src/pygpsclient/globals.py:83
+#: src/pygpsclient/globals.py:91
 msgid "NMEA Configuration"
 msgstr "Configuration NMEA"
 
-#: src/pygpsclient/globals.py:84
+#: src/pygpsclient/globals.py:92
 msgid "NTRIP Configuration"
 msgstr "Configuration NTRIP"
 
-#: src/pygpsclient/globals.py:85
+#: src/pygpsclient/globals.py:93
 msgid "Configuration Command Recorder"
 msgstr "Enregistreur de commandes de configuration"
 
-#: src/pygpsclient/globals.py:86
+#: src/pygpsclient/globals.py:94
 msgid "RINEX Conversion (BETA)"
 msgstr "Conversion RINEX (BÊTA)"
 
-#: src/pygpsclient/globals.py:87
+#: src/pygpsclient/globals.py:95
 msgid "Server Configuration"
 msgstr "Configuration Serveur"
 
-#: src/pygpsclient/globals.py:88
+#: src/pygpsclient/globals.py:96
 msgid "Settings"
 msgstr "Paramètres"
 
-#: src/pygpsclient/globals.py:89
+#: src/pygpsclient/globals.py:97
 msgid "TTY Configuration"
 msgstr "Configuration TTY"
 
-#: src/pygpsclient/globals.py:90
+#: src/pygpsclient/globals.py:98
 msgid "UBX Configuration"
 msgstr "Configuration UBX"
 
-#: src/pygpsclient/globals.py:91
+#: src/pygpsclient/globals.py:99
 msgid "UBX Legacy Configuration"
 msgstr "Configuration UBX Legacy"
 
-#: src/pygpsclient/globals.py:144
+#: src/pygpsclient/globals.py:152
 msgid "Confirm Command"
 msgstr "Confirmer la commande"
 
-#: src/pygpsclient/globals.py:145
+#: src/pygpsclient/globals.py:153
 msgid "Are you sure?"
 msgstr "Êtes-vous sûr?"
 
-#: src/pygpsclient/globals.py:261
+#: src/pygpsclient/globals.py:269
 msgid "N/A"
 msgstr "N/A"
 
-#: src/pygpsclient/globals.py:263
+#: src/pygpsclient/globals.py:271 src/pygpsclient/nmea_config_dialog.py:116
 msgid "Not connected"
 msgstr "Non connecté"
 
-#: src/pygpsclient/globals.py:280
+#: src/pygpsclient/globals.py:288
 msgid "Select Directory"
 msgstr "Sélectionner un annuaire"
 
@@ -634,226 +638,230 @@ msgstr "Connecté à"
 msgid "Disconnected"
 msgstr "Non connecté"
 
-#: src/pygpsclient/recorder_dialog.py:311
+#: src/pygpsclient/recorder_dialog.py:310
 msgid "Loading commands..."
 msgstr "Chargement des commandes…"
 
-#: src/pygpsclient/recorder_dialog.py:323
+#: src/pygpsclient/recorder_dialog.py:322
 msgid "ERROR parsing "
 msgstr "Erreur lors de l&apos; analyse"
 
-#: src/pygpsclient/recorder_dialog.py:330
+#: src/pygpsclient/recorder_dialog.py:329
 msgid " Commands loaded from "
 msgstr "Commandes chargées depuis"
 
-#: src/pygpsclient/recorder_dialog.py:424
+#: src/pygpsclient/recorder_dialog.py:423
 msgid "Nothing to save"
 msgstr "Rien à sauvegarder"
 
-#: src/pygpsclient/recorder_dialog.py:436
+#: src/pygpsclient/recorder_dialog.py:435
 msgid "Saving commands..."
 msgstr "Enregistrement des commandes..."
 
-#: src/pygpsclient/recorder_dialog.py:444
+#: src/pygpsclient/recorder_dialog.py:443
 msgid " commands saved to "
 msgstr " commandes enregistrées dans "
 
-#: src/pygpsclient/recorder_dialog.py:457
+#: src/pygpsclient/recorder_dialog.py:456
 msgid "Nothing to send"
 msgstr "Rien à envoyer"
 
-#: src/pygpsclient/recorder_dialog.py:472
+#: src/pygpsclient/recorder_dialog.py:471
 msgid " commands sent to device"
 msgstr " commandes envoyées à l’appareil"
 
-#: src/pygpsclient/recorder_dialog.py:491
+#: src/pygpsclient/recorder_dialog.py:490
 msgid "started"
 msgstr "commencer"
 
-#: src/pygpsclient/recorder_dialog.py:491
+#: src/pygpsclient/recorder_dialog.py:490
 msgid "stopped"
 msgstr "arrêté"
 
-#: src/pygpsclient/recorder_dialog.py:492
+#: src/pygpsclient/recorder_dialog.py:491
 msgid "Recording "
 msgstr "Enregistrement "
 
-#: src/pygpsclient/recorder_dialog.py:504
+#: src/pygpsclient/recorder_dialog.py:503
 msgid "Stop recording first"
 msgstr "Arrêtez d’abord l’enregistrement"
 
-#: src/pygpsclient/recorder_dialog.py:508
+#: src/pygpsclient/recorder_dialog.py:507
 msgid "Nothing to import"
 msgstr "Rien à importer"
 
-#: src/pygpsclient/recorder_dialog.py:512
+#: src/pygpsclient/recorder_dialog.py:511
 msgid "Enter preset description, then click Save "
 msgstr "Saisissez la description du préréglage, puis cliquez sur Enregistrer"
 
-#: src/pygpsclient/recorder_dialog.py:549
+#: src/pygpsclient/recorder_dialog.py:548
 msgid " commands imported as "
 msgstr " commandes importées en tant que"
 
-#: src/pygpsclient/recorder_dialog.py:551
+#: src/pygpsclient/recorder_dialog.py:550
 msgid " presets"
 msgstr " préréglages"
 
-#: src/pygpsclient/recorder_dialog.py:556
+#: src/pygpsclient/recorder_dialog.py:555
 msgid "Recorded commands must be of same type"
 msgstr "Les commandes enregistrées doivent être du même type"
 
-#: src/pygpsclient/recorder_dialog.py:573
+#: src/pygpsclient/recorder_dialog.py:572
 msgid "Nothing to undo"
 msgstr "Rien à défaire!"
 
-#: src/pygpsclient/recorder_dialog.py:579
+#: src/pygpsclient/recorder_dialog.py:578
 msgid "Last command undone"
 msgstr "Dernière commande annulée"
 
-#: src/pygpsclient/recorder_dialog.py:593
+#: src/pygpsclient/recorder_dialog.py:592
 msgid "Nothing to delete"
 msgstr "Rien à supprimer"
 
-#: src/pygpsclient/recorder_dialog.py:597
+#: src/pygpsclient/recorder_dialog.py:596
 msgid " commands deleted"
 msgstr " commandes supprimées"
 
-#: src/pygpsclient/recorder_dialog.py:634
+#: src/pygpsclient/recorder_dialog.py:633
 msgid "RECORDING"
 msgstr "ENREGISTREMENT"
 
-#: src/pygpsclient/recorder_dialog.py:655
+#: src/pygpsclient/recorder_dialog.py:654
 msgid "Unknown device"
 msgstr "Périphérique inconnu"
 
-#: src/pygpsclient/rinex_dialog.py:189
+#: src/pygpsclient/rinex_dialog.py:190
 msgid "GNSS Binary Data Log File:"
 msgstr "Fichier journal de données binaires GNSS:"
 
-#: src/pygpsclient/rinex_dialog.py:228
+#: src/pygpsclient/rinex_dialog.py:229
 msgid "RINEX Version:"
 msgstr "Version RINEX:"
 
 #: src/pygpsclient/rinex_dialog.py:240
+msgid "Exponent Format:"
+msgstr "Form d'exp:"
+
+#: src/pygpsclient/rinex_dialog.py:252
 msgid "RINEX Output File Types and Data Sources:"
 msgstr "Types de fichiers de sortie RINEX et sources de données:"
 
-#: src/pygpsclient/rinex_dialog.py:290
+#: src/pygpsclient/rinex_dialog.py:302
 msgid "GNSS Constellations:"
 msgstr "Constellations GNSS:"
 
-#: src/pygpsclient/rinex_dialog.py:354
+#: src/pygpsclient/rinex_dialog.py:366
 msgid "Observation Codes (comma-separated, blank for ALL):"
 msgstr "Codes d’observation (séparés par des virgules, vides pour TOUS):"
 
-#: src/pygpsclient/rinex_dialog.py:364
+#: src/pygpsclient/rinex_dialog.py:376
 msgid "Satellite (PRN) Codes (comma-separated, blank for ALL):"
 msgstr "Codes satellite (PRN) (séparés par des virgules, vides pour TOUS):"
 
-#: src/pygpsclient/rinex_dialog.py:379
+#: src/pygpsclient/rinex_dialog.py:391
 #, fuzzy
 msgid "Output files and process counts:"
 msgstr "Fichiers de sortie et nombre de processus:"
 
-#: src/pygpsclient/rinex_dialog.py:389
+#: src/pygpsclient/rinex_dialog.py:401
 msgid "Marker Number / Name / Type:"
 msgstr "Numéro / Nom / Type de Marqueur:"
 
-#: src/pygpsclient/rinex_dialog.py:416
+#: src/pygpsclient/rinex_dialog.py:428
 msgid "Antenna Number / Type:"
 msgstr "Numéro/type d’antenne:"
 
-#: src/pygpsclient/rinex_dialog.py:433
+#: src/pygpsclient/rinex_dialog.py:445
 msgid "Antenna Delta H / E / D:"
 msgstr "Antenne Delta H / E / D:"
 
-#: src/pygpsclient/rinex_dialog.py:457
+#: src/pygpsclient/rinex_dialog.py:469
 msgid "Receiver Number / Name / Version:"
 msgstr "Numéro/nom/version du récepteur:"
 
-#: src/pygpsclient/rinex_dialog.py:481
+#: src/pygpsclient/rinex_dialog.py:493
 msgid "Observer / Agency:"
 msgstr "Observateur / Agence:"
 
-#: src/pygpsclient/rinex_dialog.py:490
+#: src/pygpsclient/rinex_dialog.py:502
 msgid "Country Code:"
 msgstr "Code du pays:"
 
-#: src/pygpsclient/rinex_dialog.py:499
+#: src/pygpsclient/rinex_dialog.py:511
 msgid "Digital Object Identifier:"
 msgstr "Digital Object Identifier"
 
-#: src/pygpsclient/rinex_dialog.py:509
+#: src/pygpsclient/rinex_dialog.py:521
 msgid "License of Use:"
 msgstr "Licence d’utilisation"
 
-#: src/pygpsclient/rinex_dialog.py:519
+#: src/pygpsclient/rinex_dialog.py:531
 msgid "Station Metadata:"
 msgstr "Métadonnées de la station:"
 
-#: src/pygpsclient/rinex_dialog.py:529
+#: src/pygpsclient/rinex_dialog.py:541
 msgid "User Comments:"
 msgstr "Commentaires du client:"
 
-#: src/pygpsclient/rinex_dialog.py:533
+#: src/pygpsclient/rinex_dialog.py:545
 msgid "Approximate Start Time of RTCM 3 Data:"
 msgstr "Heure de début approximative des données RTCM 3:"
 
-#: src/pygpsclient/rinex_dialog.py:763
+#: src/pygpsclient/rinex_dialog.py:777
 msgid "Processing"
 msgstr "Traitement"
 
-#: src/pygpsclient/rinex_dialog.py:800
+#: src/pygpsclient/rinex_dialog.py:816
 msgid "Validating"
 msgstr "Validation"
 
-#: src/pygpsclient/rinex_dialog.py:812
+#: src/pygpsclient/rinex_dialog.py:828
 msgid "invalid; contains 0 records"
 msgstr "non valide ; contient 0 enregistrement"
 
-#: src/pygpsclient/rinex_dialog.py:817
+#: src/pygpsclient/rinex_dialog.py:833
 #, python-brace-format
 msgid "{} validated; {:,} records"
 msgstr "{} validés; {:,} enregistrements"
 
-#: src/pygpsclient/rinex_dialog.py:886
+#: src/pygpsclient/rinex_dialog.py:902
 msgid "Invalid Parameters"
 msgstr "Paramètres Invalides"
 
-#: src/pygpsclient/rinex_dialog.py:899
+#: src/pygpsclient/rinex_dialog.py:916
 msgid "Select at least one RINEX output type"
 msgstr "Sélectionner au moins un type de sortie RINEX"
 
-#: src/pygpsclient/rinex_dialog.py:920
+#: src/pygpsclient/rinex_dialog.py:937
 msgid "Select at least one GNSS"
 msgstr "Sélectionnez au moins une"
 
-#: src/pygpsclient/rinex_dialog.py:1006
+#: src/pygpsclient/rinex_dialog.py:1024
 msgid "Conversion Failed"
 msgstr "Échec de la conversion"
 
-#: src/pygpsclient/rinex_dialog.py:1039
+#: src/pygpsclient/rinex_dialog.py:1057
 msgid "Conversion successful"
 msgstr "Conversion réussie"
 
-#: src/pygpsclient/rinex_dialog.py:1041
+#: src/pygpsclient/rinex_dialog.py:1059
 msgid "No usable information in input"
 msgstr "Aucune information utilisable dans la saisie"
 
-#: src/pygpsclient/rinex_dialog.py:1045
+#: src/pygpsclient/rinex_dialog.py:1063
 #, fuzzy
 msgid "Output files and process counts"
 msgstr "Fichiers de sortie et nombre de processus"
 
-#: src/pygpsclient/rinex_dialog.py:1049
+#: src/pygpsclient/rinex_dialog.py:1067
 msgid "Conversion cancelled"
 msgstr "Conversion annulée"
 
-#: src/pygpsclient/rinex_dialog.py:1051
+#: src/pygpsclient/rinex_dialog.py:1069
 msgid "No parsable records in input"
 msgstr "Aucun enregistrement analysable dans les données saisies"
 
-#: src/pygpsclient/rinex_dialog.py:1053
+#: src/pygpsclient/rinex_dialog.py:1071
 msgid "Conversion failed - see log"
 msgstr "Échec de la conversion - voir le journal"
 
@@ -1221,15 +1229,15 @@ msgstr "Message CFG-PRT POLL envoyé"
 msgid "Preset UBX Configuration Commands"
 msgstr "Commandes de configuration UBX prédéfinies"
 
-#: src/pygpsclient/ubx_preset_frame.py:228
+#: src/pygpsclient/ubx_preset_frame.py:230
 msgid "Error"
 msgstr "Erreur"
 
-#: src/pygpsclient/ubx_preset_frame.py:241
+#: src/pygpsclient/ubx_preset_frame.py:243
 msgid "Preset command(s) acknowledged"
 msgstr "Commande(s) de préréglage confirmée(s)"
 
-#: src/pygpsclient/ubx_preset_frame.py:245
+#: src/pygpsclient/ubx_preset_frame.py:247
 msgid "Preset command(s) rejected"
 msgstr "Commande(s) de préréglage rejetée(s)"
 

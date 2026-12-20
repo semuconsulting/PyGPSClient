@@ -45,7 +45,6 @@ from pyubx2 import (
     SET_LAYER_FLASH,
     SET_LAYER_RAM,
     TXN_NONE,
-    U1,
     UBXMessage,
     UBXReader,
     bytes2val,
@@ -392,15 +391,15 @@ class RecorderDialog(ToplevelDialog):
                     continue
                 if mid == VALGET:
                     version = data[4:5]
-                    layer = bytes2val(data[5:6], U1)
+                    layer = bytes2val(data[5:6], "U", 1)
                     if layer == POLL_LAYER_BBR:
                         layers = SET_LAYER_BBR
                     elif layer == POLL_LAYER_FLASH:
                         layers = SET_LAYER_FLASH
                     else:
                         layers = SET_LAYER_RAM
-                    layers = val2bytes(layers, U1)
-                    transaction = val2bytes(TXN_NONE, U1)  # not transactional
+                    layers = val2bytes(layers, "U", 1)
+                    transaction = val2bytes(TXN_NONE, "U", 1)  # not transactional
                     reserved0 = b"\x00"
                     cfgdata = data[8:]
                     payload = version + layers + transaction + reserved0 + cfgdata
