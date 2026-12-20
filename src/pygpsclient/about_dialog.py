@@ -57,6 +57,7 @@ from pygpsclient.globals import (
     ICON_UPDATE,
     INFOCOL,
     LICENSE_URL,
+    LOCALE,
     NA,
     OKCOL,
     SPONSOR_URL,
@@ -407,6 +408,7 @@ class AboutDialog(ToplevelDialog):
         sysinfo += (
             "\nSystem Information:\n\n"
             f"{'Datetime:':<14}{now}\n"
+            f"{'Locale:':<14}{LOCALE}\n"
             f"{'Runtime:':<14}{round(runtime,2)} {rununit}\n"
             f"{'System:':<14}{sys}\n"
             f"{'Node:':<14}{nod}\n"

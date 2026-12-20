@@ -155,6 +155,7 @@ class RINEXDialog(ToplevelDialog):
         self._rcvrversion = StringVar()
         self._observer = StringVar()
         self._starttime = StringVar()
+        self._numformat = StringVar()
         self._usercommentvar = []
         for _ in range(USERCOMMENTS):
             self._usercommentvar.append(StringVar())
@@ -236,6 +237,17 @@ class RINEXDialog(ToplevelDialog):
             repeatdelay=1000,
             repeatinterval=1000,
         )
+        self._lbl_numformat = Label(self._frm_basic, text=_("Exponent Format:"))
+        self._spn_numformat = Spinbox(
+            self._frm_basic,
+            values=("e", "D"),
+            width=2,
+            wrap=True,
+            textvariable=self._numformat,
+            state=READONLY,
+            repeatdelay=1000,
+            repeatinterval=1000,
+        )
         self._lbl_outtypes = Label(
             self._frm_basic, text=_("RINEX Output File Types and Data Sources:")
         )
@@ -247,7 +259,7 @@ class RINEXDialog(ToplevelDialog):
         )
         self._spn_obssource = Spinbox(
             self._frm_basic,
-            values=(UBLOX,),
+            values=(UBLOX, RTCM3),
             width=14,
             wrap=True,
             textvariable=self._obssource,
@@ -571,6 +583,8 @@ class RINEXDialog(ToplevelDialog):
         )
         self._lbl_rinexver.grid(column=0, row=4, padx=3, columnspan=2, sticky=W)
         self._spn_rinexver.grid(column=2, row=4, padx=3, columnspan=2, sticky=W)
+        self._lbl_numformat.grid(column=4, row=4, padx=3, sticky=W)
+        self._spn_numformat.grid(column=5, row=4, padx=3, sticky=W)
         self._lbl_country.grid(column=4, row=4, padx=3, sticky=W)
         self._ent_country.grid(column=5, row=4, padx=3, sticky=W)
         self._lbl_outtypes.grid(column=0, row=5, columnspan=7, padx=3, sticky=W)
@@ -782,7 +796,9 @@ class RINEXDialog(ToplevelDialog):
             "GNSS data log",
             (
                 ("binary log files", "*.log"),
-                ("binary UBXfiles", "*.ubx"),
+                ("binary UBX files", "*.ubx"),
+                ("binary RTCM3 files", "*.rtcm3"),
+                ("binary NMEA files", "*.nmea"),
                 ("all files", "*.*"),
             ),
         )
@@ -887,6 +903,7 @@ class RINEXDialog(ToplevelDialog):
                 return
 
             rinex_version = self._rinexver.get()
+            numformat = self._numformat.get()
             rinex_types = ()
             if self._rinexobs.get():
                 rinex_types += (OBS,)
@@ -986,6 +1003,7 @@ class RINEXDialog(ToplevelDialog):
                 license=licen,
                 station=station,
                 country=country,
+                numformat=numformat,
                 **kwargs,
             )
             self._stopevent.clear()

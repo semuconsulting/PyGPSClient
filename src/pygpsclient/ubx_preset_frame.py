@@ -212,6 +212,7 @@ class UBX_PRESET_Frame(Frame):
         """
 
         try:
+            msgs = []
             seg = command.split(",")
             for i in range(0, len(seg), 4):
                 ubx_class = seg[i].strip()
@@ -223,7 +224,8 @@ class UBX_PRESET_Frame(Frame):
                     msg = UBXMessage(ubx_class, ubx_id, mode, payload=payload)
                 else:
                     msg = UBXMessage(ubx_class, ubx_id, mode)
-                self.__container.send_command(msg)
+                msgs.append(msg)
+            self.__container.send_command(msgs)
         except Exception as err:  # pylint: disable=broad-except
             self.__container.set_status_label(_("Error") + str(err), ERRCOL)
             self._lbl_send_command["image"] = self.__container.img_warn

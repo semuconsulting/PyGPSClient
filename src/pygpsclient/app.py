@@ -852,7 +852,7 @@ class App(Tk):
         except Empty:
             pass
         except (SerialException, SerialTimeoutException) as err:
-            self.set_status_label(f"Error sending to device {err}", ERRCOL)
+            self.set_status_label(_("Error sending to device") + f" {err}", ERRCOL)
 
     def update_ntrip_status(self, status: bool, msgt: tuple | NoneType = None):
         """
@@ -894,7 +894,7 @@ class App(Tk):
         }
 
     def send_to_device(
-        self, data: bytes | list[bytes], pause: int = 0, interval: int = 0
+        self, data: bytes | list[bytes], pause: int = 0, interval: int = CMDPAUSE
     ):
         """
         Place one or more binary commands on output queue (they will be
@@ -908,11 +908,8 @@ class App(Tk):
         """
 
         if not isinstance(data, list):
-            data = [
-                data,
-            ]
+            data = [data]
         for i, cmd in enumerate(data):
-            # self.logger.debug(f"Sending message {cmd}")
             self.after(
                 int(pause + interval * i), lambda c=cmd: self.gnss_outqueue.put(c)
             )

@@ -12,6 +12,7 @@ Created on 17 Apr 2021
 """
 
 import re
+from colorsys import hsv_to_rgb
 from datetime import datetime, timedelta
 from math import (
     asin,
@@ -39,7 +40,7 @@ from tkinter import (
     font,
 )
 from types import NoneType
-from typing import Any, Callable, Literal
+from typing import Any, Callable, Literal, Optional
 
 from pygnssutils import version as PGVERSION
 from pynmeagps import WGS84_SMAJ_AXIS, NMEAMessage
@@ -55,8 +56,6 @@ from pyubx2 import (
     UBX_CLASSES,
     UBX_MSGIDS,
     UBXMessage,
-    attsiz,
-    atttyp,
 )
 from pyubx2 import version as UBXVERSION
 from pyubxutils import version as UBXUTILSVERSION
@@ -107,7 +106,16 @@ from pygpsclient.globals import (
 # validation type flags
 MAXPORT = 65535
 MAXALT = 10000.0  # meters arbitrary
-LIBVERSIONS = {
+_BYTE_UNITS = ("B", "KB", "MB", "GB", "TB")
+# (upper limit inclusive, description)
+_DOP_RATINGS = (
+    (1, "Ideal"),
+    (2, "Excellent"),
+    (5, "Good"),
+    (10, "Moderate"),
+    (20, "Fair"),
+)
+_LIBVERSIONS = {
     "PyGPSClient": VERSION,
     "pygnssutils": PGVERSION,
     "pynmeagps": NMEAVERSION,
@@ -119,6 +127,33 @@ LIBVERSIONS = {
     "pyunigps": UNIVERSION,
     "pyubxutils": UBXUTILSVERSION,
 }
+# (first, last, gnssid, offset): standardised svid = Septentrio svid - offset
+_SBF_SVID_RANGES = (
+    (1, 37, 0, 0),  # GPS
+    (38, 61, 6, 37),  # GLONASS
+    (63, 68, 6, 38),  # GLONASS
+    (71, 106, 2, 70),  # Galileo
+    (120, 140, 1, 100),  # SBAS
+    (141, 180, 3, 140),  # BeiDou
+    (181, 190, 5, 180),  # QZSS
+    (191, 197, 7, 190),  # NavIC
+    (198, 215, 1, 157),  # SBAS
+    (216, 222, 7, 208),  # NavIC
+    (223, 245, 3, 182),  # BeiDou
+    (250, 251, 1, 212),  # SBAS
+)
+# (first, last, gnssid); anything unlisted is treated as GPS
+_SVID_RANGES = (
+    (33, 64, 3),  # BeiDou
+    (65, 96, 6),  # GLONASS
+    (120, 158, 1),  # SBAS
+    (159, 163, 3),  # BeiDou
+    (173, 182, 4),  # IMES
+    (193, 202, 5),  # QZSS
+    (211, 246, 2),  # Galileo
+    (247, 253, 7),  # NavIC
+    (255, 255, 6),  # GLONASS (unknown slot)
+)
 
 # ****************************************************************
 # Start of Custom Tkinter Class Extensions
@@ -275,28 +310,24 @@ def brew_installed() -> bool:
     return path.isfile("/opt/homebrew/bin/python3")
 
 
-def bytes2unit(valb: int) -> tuple[int, str]:
-    """Format bytes as KB, MB, GB etc
-    such that value < 100.
-
-    :param int valb: bytes
-    :return: tuple[int,str]
+def bytes2unit(valb: float) -> tuple[float, str]:
     """
+    Scale a byte count to KB, MB, GB or TB such that value <= 500
+    (TB values may be larger).
 
+    :param float valb: number of bytes
+    :return: tuple of (value, unit), or (0, NA) if valb is not numeric
+    :rtype: tuple[float, str]
+    """
     if not isinstance(valb, (int, float)):
         return 0, NA
 
-    BYTESUNITS = ["", "KB", "MB", "GB", "TB"]
-    i = 0
     val = valb
-    valu = BYTESUNITS[i]
-    while val > 500:
-        val = valb / (2 ** (i * 10))
-        valu = BYTESUNITS[i]
-        i += 1
-        if i > 4:
-            break
-    return val, valu
+    for unit in _BYTE_UNITS[:-1]:
+        if val <= 500:
+            return val, unit
+        val /= 1024
+    return val, _BYTE_UNITS[-1]
 
 
 def check_latest(name: str) -> str:
@@ -325,7 +356,7 @@ def check_for_updates() -> list[tuple[str, str, str]]:
     """
 
     updates = []
-    for nam, current in LIBVERSIONS.items():
+    for nam, current in _LIBVERSIONS.items():
         updates.append((nam, current, check_latest(nam)))
     return updates
 
@@ -368,29 +399,19 @@ def col2contrast(col: str) -> str:
 
 def dop2str(dop: float) -> str:
     """
-    Convert Dilution of Precision float to descriptive string.
+    Convert Dilution of Precision value to a descriptive string.
 
-    :param float dop: dilution of precision as float
-    :return: dilution of precision as string
+    :param float dop: dilution of precision
+    :return: description, or "N/A" if dop is 0
     :rtype: str
-
     """
 
-    if dop == 0:
-        dops = "N/A"
-    elif dop <= 1:
-        dops = "Ideal"
-    elif dop <= 2:
-        dops = "Excellent"
-    elif dop <= 5:
-        dops = "Good"
-    elif dop <= 10:
-        dops = "Moderate"
-    elif dop <= 20:
-        dops = "Fair"
-    else:
-        dops = "Poor"
-    return dops
+    if not dop > 0:
+        return NA
+    for limit, rating in _DOP_RATINGS:
+        if dop <= limit:
+            return rating
+    return "Poor"
 
 
 def fitfont(
@@ -611,31 +632,31 @@ def get_units(units: str) -> tuple[str, float, str, float, str, float]:
     return dst_u, dst_c, ele_u, ele_c, spd_u, spd_c
 
 
-def hextable(raw: bytes, cols: int = 8) -> list:
+def hextable(raw: Optional[bytes], cols: int = 8) -> list[str]:
     """
-    Formats raw (binary) message in tabular hexadecimal format e.g.
+    Format binary data as a hex table, e.g. (padding trimmed)
 
-    0000: 2447 4e47 5341 2c41 2c33 2c33 342c 3233 | b'$GNGSA,A,3,34,23' |
+    0000: 2447 4e47 5341 2c41 2c33 2c33 342c 3233  | b'$GNGSA,A,3,34,23' |
 
-    :param bytes raw: raw (binary) data
-    :param int cols: number of columns in hex table (8)
-    :return: table of hex data
-    :rtype: list
+    :param Optional[bytes] raw: raw (binary) data, or None
+    :param int cols: number of 2-byte columns per row (default 8)
+    :return: newline-terminated table rows (empty if raw is None or empty)
+    :rtype: list[str]
     """
 
-    lines = []
     if raw is None:
-        return lines
-    colw = cols * 4
-    rawh = raw.hex()
-    for i in range(0, len(rawh), colw):
-        rawl = rawh[i : i + colw].ljust(colw, " ")
-        hextbl = f"{int(i/2):04}: "
-        for col in range(0, colw, 4):
-            hextbl += f"{rawl[col : col + 4]} "
-        bfh = str(bytes.fromhex(rawl))
-        hextbl += f" | {bfh:<67} |\n"
-        lines.append(hextbl)
+        return []
+
+    row_bytes = cols * 2
+    hex_width = cols * 5  # 4 hex digits + 1 space per column
+    text_width = row_bytes * 4 + 3  # worst case: all \xNN, plus b''
+    lines = []
+
+    for offset in range(0, len(raw), row_bytes):
+        chunk = raw[offset : offset + row_bytes]
+        hexed = chunk.hex(" ", -2)
+        lines.append(f"{offset:04}: {hexed:<{hex_width}} | {chunk!r:<{text_width}} |\n")
+
     return lines
 
 
@@ -658,36 +679,13 @@ def hsv2rgb(h: float, s: float, v: float) -> str:
     """
     Convert HSV values (in range 0-1) to RGB color string.
 
-    :param float h: hue (0-1)
-    :param float s: saturation (0-1)
-    :param float v: value (0-1)
+    :param h: hue (0-1)
+    :param s: saturation (0-1)
+    :param v: value (0-1)
     :return: RGB color string e.g. "#032a4e"
-    :rtype: str
     """
 
-    r = g = b = 0
-    v = int(v * 255)
-    if s == 0.0:
-        return rgb2str(v, v, v)
-    i = int(h * 6.0)
-    f = (h * 6.0) - i
-    p = int(v * (1.0 - s))
-    q = int(v * (1.0 - s * f))
-    t = int(v * (1.0 - s * (1.0 - f)))
-    i %= 6
-    if i == 0:
-        r, g, b = v, t, p
-    if i == 1:
-        r, g, b = q, v, p
-    if i == 2:
-        r, g, b = p, v, t
-    if i == 3:
-        r, g, b = p, q, v
-    if i == 4:
-        r, g, b = t, p, v
-    if i == 5:
-        r, g, b = v, p, q
-
+    r, g, b = (round(c * 255) for c in hsv_to_rgb(h, s, v))
     return rgb2str(r, g, b)
 
 
@@ -998,36 +996,15 @@ def rgb2str(r: int, g: int, b: int) -> str:
 
 def sbfsvid2svid(svid: int) -> tuple[int, int]:
     """
-    Convert Septentrio SVID to standardised SVID
+    Convert Septentrio SVID to standardised (gnssid, svid).
 
-    :return tuple of gnssid, svid
+    :param int svid: Septentrio SVID
+    :return: tuple of (gnssid, svid), or (0, 0) if unmapped
     :rtype: tuple[int, int]
     """
-
-    if 1 <= svid <= 37:
-        return (0, svid)
-    if 38 <= svid <= 61:
-        return (6, svid - 37)
-    if 63 <= svid <= 68:
-        return (6, svid - 38)
-    if 71 <= svid <= 106:
-        return (2, svid - 70)
-    if 120 <= svid <= 140:
-        return (1, svid - 100)
-    if 141 <= svid <= 180:
-        return (3, svid - 140)
-    if 181 <= svid <= 190:
-        return (5, svid - 180)
-    if 191 <= svid <= 197:
-        return (7, svid - 190)
-    if 198 <= svid <= 215:
-        return (1, svid - 157)
-    if 216 <= svid <= 222:
-        return (7, svid - 208)
-    if 223 <= svid <= 245:
-        return (3, svid - 182)
-    if 250 <= svid <= 251:
-        return (1, svid - 212)
+    for first, last, gnssid, offset in _SBF_SVID_RANGES:
+        if first <= svid <= last:
+            return gnssid, svid - offset
     return 0, 0
 
 
@@ -1225,12 +1202,12 @@ def str2rgb(col: str) -> tuple[int, int, int]:
     return (r, g, b)
 
 
-def stringvar2val(val: str, att: str) -> Any:
+def stringvar2val(val: str, att: str | tuple) -> Any:
     """
     Convert StringVar entry to appropriate attribute value type.
 
     :param str val: StringVar value
-    :param str att: attribute type e.g. 'U004'
+    :param str | tuple att: attribute type e.g. 'DE' or ('U', 4)
     :return: converted value
     :rtype: Any
     """
@@ -1242,50 +1219,35 @@ def stringvar2val(val: str, att: str) -> Any:
         pass
     elif att == "IN":  # NMEA int
         valt = int(val)
-    elif atttyp(att) in ("E", "I", "L", "U"):  # integer
+    elif att[0] in ("E", "I", "L", "U"):  # integer
         if val.find(".") != -1:  # ignore scaling decimals
             valt = val[0 : val.find(".")]
         valt = int(valt)
-    elif atttyp(att) == "X":  # bytes
+    elif att[0] == "X":  # bytes
         if val[0:2] in ("0x", "0X"):  # allow for hex representation
             mod = 16
         else:
             mod = 10
-        valt = int(val, mod).to_bytes(attsiz(att), "big")
-    elif atttyp(att) == "C":  # char
+        valt = int(val, mod).to_bytes(att[1], "big")
+    elif att[0] == "C":  # char
         valt = bytes(val, "utf-8")
-    elif atttyp(att) == "R":  # float
+    elif att[0] == "R":  # float
         valt = float(val)
     return valt
 
 
-def svid2gnssid(svid) -> int:
+def svid2gnssid(svid: int) -> int:
     """
-    Derive gnssId from svid numbering range.
+    Derive gnssId from SVID numbering range.
 
     :param int svid: space vehicle ID
-    :return: gnssId as integer
+    :return: gnssId (0 = GPS, also the fallback for unlisted values)
     :rtype: int
-
     """
-
-    if 120 <= svid <= 158:
-        gnssId = 1  # SBAS
-    elif 211 <= svid <= 246:
-        gnssId = 2  # Galileo
-    elif (159 <= svid <= 163) or (33 <= svid <= 64):
-        gnssId = 3  # Beidou
-    elif 173 <= svid <= 182:
-        gnssId = 4  # IMES
-    elif 193 <= svid <= 202:
-        gnssId = 5  # QZSS
-    elif (65 <= svid <= 96) or svid == 255:
-        gnssId = 6  # GLONASS
-    elif 247 <= svid <= 253:
-        gnssId = 7  # NAVIC
-    else:
-        gnssId = 0  # GPS
-    return gnssId
+    for first, last, gnssid in _SVID_RANGES:
+        if first <= svid <= last:
+            return gnssid
+    return 0
 
 
 def time2str(tim: float, sformat: str = "%H:%M:%S") -> str:

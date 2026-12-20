@@ -1,5 +1,11 @@
 # PyGPSClient Release Notes
 
+### RELEASE 1.8.2
+
+1. Fixes issue with ACK-NAK rejection if preset commands are in quick succession. Added slightly longer pause between multiple UBX preset commands in UBX Configuration panel (*FYI for some reason this appeared to affect u-blox HPG 2.12 more than previous firmware*).
+1. Fix 'incorrect attribute type' issue with Legacy UBX Config dialog.
+1. Minimum version of pyubx2 updated to v1.4.3 (incorporates peformance improvements).
+
 ### RELEASE 1.8.1
 
 1. Add support for string localisation via environment variable `PYGPSCLIENT_LOCALE`.

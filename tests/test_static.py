@@ -245,18 +245,18 @@ class StaticTest(unittest.TestCase):
 
     def testhsv2rgb(self):
         res = hsv2rgb(0.5, 0.2, 0.9)
-        self.assertEqual(res, "#b7e5e5")
+        self.assertEqual(res, "#b8e6e6")
         res = hsv2rgb(0.5, 0.0, 0.9)
-        self.assertEqual(res, "#e5e5e5")
+        self.assertEqual(res, "#e6e6e6")
 
     def testhsv2rgb2(self):
         EXPECTED_RESULTS = [
-            "#e5b7b7",
-            "#e5e5b7",
-            "#b7e5b7",
-            "#b7e5e5",
-            "#b7b7e5",
-            "#e5b7e5",
+            '#e6b8b8',
+            '#e6e6b8',
+            '#b8e6b8',
+            '#b8e6e6',
+            '#b8b8e6',
+            '#e6b8e6',
         ]
         for i in range(6):
             h = i / 6
@@ -271,7 +271,7 @@ class StaticTest(unittest.TestCase):
 
     def testsnr2col(self):
         res = snr2col(38)
-        self.assertEqual(res, "#77cc28")
+        self.assertEqual(res, "#77cc29")
 
     def testsvid2gnss(self):
         EXPECTED_RESULT = [0, 3, 6, 1, 4, 5, 2]
@@ -296,11 +296,11 @@ class StaticTest(unittest.TestCase):
 
     def teststringvar2val(self):
         vals = [
-            ("53", "U001"),
-            ("-513", "I002"),
-            ("53.123", "R004"),
-            ("GB", "C002"),
-            ("0x1f1f0000", "X004"),
+            ("53", ('U', 1)),
+            ("-513", ('I',2)),
+            ("53.123", ('R', 4)),
+            ("GB", ('C',2)),
+            ("0x1f1f0000", ('X',4)),
         ]
         ress = [53, -513, 53.123, b"GB", b"\x1f\x1f\x00\x00"]
         for i, (val, att) in enumerate(vals):
@@ -344,13 +344,13 @@ class StaticTest(unittest.TestCase):
     def testbytes2unit(self):  # test bytes2unit
         blist = [123, 5365, 97467383, 1982864663735305, 15234, 3, 0]
         bres = [
-            (123, ""),
+            (123, "B"),
             (5.2392578125, "KB"),
             (92.95213985443115, "MB"),
             (1803.4049060000189, "TB"),
             (14.876953125, "KB"),
-            (3, ""),
-            (0, ""),
+            (3, "B"),
+            (0, "B"),
         ]
         for i, b in enumerate(blist):
             res = bytes2unit(b)

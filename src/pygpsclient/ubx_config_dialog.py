@@ -179,13 +179,19 @@ class UBXConfigDialog(ToplevelDialog):
                 if self._pending_confs.get(msgid, None) == ubxfrm:
                     self._pending_confs.pop(msgid)
 
-    def send_command(self, msg: UBXMessage):
+    def send_command(self, msgs: UBXMessage | list[UBXMessage]):
         """
         Send command to receiver.
         """
 
-        self.__app.send_to_device(msg.serialize())
-        self._record_command(msg)
+        raws = []
+        if not isinstance(msgs, list):
+            msgs = [msgs]
+        for msg in msgs:
+            self.logger.debug(str(msg))
+            raws.append(msg.serialize())
+            self._record_command(msg)
+        self.__app.send_to_device(raws)
 
     def _record_command(self, msg: UBXMessage):
         """

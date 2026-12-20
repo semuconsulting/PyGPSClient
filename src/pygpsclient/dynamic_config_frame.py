@@ -53,12 +53,6 @@ from pyubx2 import (
     SET,
     UBX_PAYLOADS_POLL,
     UBX_PAYLOADS_SET,
-    X1,
-    X2,
-    X4,
-    X6,
-    X8,
-    X24,
     UBXMessage,
 )
 
@@ -82,7 +76,7 @@ ACK = "ACK-ACK"
 NAK = "ACK-NAK"
 
 # following CFG types excluded from selection...
-CFG_EXCLUDED = (
+_CFG_EXCLUDED = (
     "LSC",  # Locosys - many variants not implemented
     "CFG-DAT-NUM",  # deprecated
     "CFG-GEOFENCE",  # 'variable by size' groups not yet implemented - use pyubx2
@@ -96,7 +90,7 @@ CFG_EXCLUDED = (
 # doesn't correspond to SET (fudge for Quectel)
 # e.g. a PAIR864 (set baud rate) command corresponds to PAIR865 (poll baud rate)
 # (for PAIR commands, the poll is typically one digit higher than the set)
-ALT_POLL_NAMES = {
+_ALT_POLL_NAMES = {
     "AIR050": "AIR051",
     "AIR058": "AIR059",
     "AIR062": "AIR063",
@@ -126,7 +120,7 @@ ALT_POLL_NAMES = {
     "QTMCFGUART_BAUD": "QTMCFGUART",
 }
 # default argument values for POLLS
-NMEA_POLL_VALS = {
+_NMEA_POLL_VALS = {
     "geofenceindex": 0,
     "index": 1,
     "msgname": "RMC",
@@ -140,7 +134,7 @@ NMEA_POLL_VALS = {
     "status": "R",
     "systemid": 1,
 }
-UBX_POLL_VALS = {
+_UBX_POLL_VALS = {
     "msgClass": 0x01,
     "msgID": 0x07,
     "portID": 0,
@@ -280,11 +274,11 @@ class Dynamic_Config_Frame(Frame):
         self._lbx_cfg_cmd.delete(0, END)
         if self._protocol == NMEA:
             for i, cmd in enumerate(NMEA_PAYLOADS_SET_PROP):
-                if cmd not in CFG_EXCLUDED:
+                if cmd not in _CFG_EXCLUDED:
                     self._lbx_cfg_cmd.insert(i, f"P{cmd}")
         else:
             for i, cmd in enumerate(UBX_PAYLOADS_SET):
-                if cmd[0:3] == "CFG" and cmd not in CFG_EXCLUDED:
+                if cmd[0:3] == "CFG" and cmd not in _CFG_EXCLUDED:
                     self._lbx_cfg_cmd.insert(i, cmd)
 
         self._clear_widgets()
@@ -364,7 +358,7 @@ class Dynamic_Config_Frame(Frame):
                 pendcfg = ("P" + cfg_id,)
             else:
                 # create UBXMessage using these keyword arguments
-                msg = UBXMessage("CFG", self._cfg_id, SET, **vals)
+                msg = UBXMessage("CFG", self._cfg_id, SET, parsebitfield=1, **vals)
                 penddlg = UBX_CFGOTHER
                 pendcfg = (ACK, NAK)
 
@@ -398,7 +392,7 @@ class Dynamic_Config_Frame(Frame):
 
         msg = penddlg = pendcfg = None
         # use alternate name for some NMEA PAIR/PQTM POLL commands
-        cfg_id = ALT_POLL_NAMES.get(self._cfg_id, self._cfg_id)
+        cfg_id = _ALT_POLL_NAMES.get(self._cfg_id, self._cfg_id)
         # set any POLL arguments to specified or default values
         # e.g. portid = "1", msgname="RMC"
         args = self._do_poll_args(cfg_id)
@@ -447,7 +441,7 @@ class Dynamic_Config_Frame(Frame):
                     if pval != "" and attn != "status":
                         val = pval
                     else:
-                        val = NMEA_POLL_VALS.get(attn, "")
+                        val = _NMEA_POLL_VALS.get(attn, "")
                         self._cfg_atts[attn][0].set(val)
                     args[attn] = val
             else:  # UBX
@@ -461,7 +455,7 @@ class Dynamic_Config_Frame(Frame):
                         if val.isnumeric():
                             val = int(val)
                     else:
-                        val = UBX_POLL_VALS.get(attn, "")
+                        val = _UBX_POLL_VALS.get(attn, "")
                         self._cfg_atts[attn][0].set(val)
                     args[attn] = val
         except KeyError:
@@ -482,7 +476,7 @@ class Dynamic_Config_Frame(Frame):
         if self._protocol == NMEA:
             # use alternate name for some NMEA PAIR/PQTM POLL commands
             # e.g. a PAIR864 (set baud rate) command corresponds to PAIR865 (poll baud rate)
-            cfg_id = ALT_POLL_NAMES.get(self._cfg_id, self._cfg_id)
+            cfg_id = _ALT_POLL_NAMES.get(self._cfg_id, self._cfg_id)
             # strip off any variant suffix from cfg_id
             # e.g. "QTMCFGUART_CURR" -> "PQTMCFGUART"
             cfg_id = "P" + cfg_id.rsplit("_", 1)[0]
@@ -546,25 +540,17 @@ class Dynamic_Config_Frame(Frame):
         """
 
         for nam, att in pdict.items():  # process each attribute in dict
-            if isinstance(att, tuple):  # repeating group or bitfield
+            if nam[-4:] == "_bit":  # bitfield
                 numr, attd = att
-                if isinstance(attd, dict):
-                    if numr in (
-                        X1,
-                        X2,
-                        X4,
-                        X6,
-                        X8,
-                        X24,
-                    ):  # bitfield
-                        row = self._add_widgets(attd, row, index)
-                    else:  # repeating group
-                        if isinstance(numr, int):  # fixed length group
-                            nr = numr
-                        else:
-                            nr = 1
-                        for idx in range(nr):
-                            row = self._add_widgets_group(att, row, idx + 1)
+                row = self._add_widgets(attd, row, index)
+            elif nam[-4:] == "_grp":  # repeating group
+                numr, attd = att
+                if isinstance(numr, int):  # fixed length group
+                    nr = numr
+                else:
+                    nr = 1
+                for idx in range(nr):
+                    row = self._add_widgets_group(att, row, idx + 1)
             else:  # single attribute
                 row = self._add_widgets_single(nam, att, row, index)
 
@@ -647,7 +633,7 @@ class Dynamic_Config_Frame(Frame):
 
         cfg = self._cfg_id  # .split("_")[0]
         # use alternate names for some NMEA PAIR/PQTM POLL commands
-        cfg = ALT_POLL_NAMES.get(cfg, cfg)
+        cfg = _ALT_POLL_NAMES.get(cfg, cfg)
         if (
             self._protocol == NMEA
             and (cfg[:3] in ("QTM", "AIR") and nam != "status")  # ignore Quectel status
