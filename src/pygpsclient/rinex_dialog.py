@@ -156,6 +156,7 @@ class RINEXDialog(ToplevelDialog):
         self._observer = StringVar()
         self._starttime = StringVar()
         self._numformat = StringVar()
+        self._linewrap = IntVar()
         self._usercommentvar = []
         for _ in range(USERCOMMENTS):
             self._usercommentvar.append(StringVar())
@@ -248,6 +249,12 @@ class RINEXDialog(ToplevelDialog):
             repeatdelay=1000,
             repeatinterval=1000,
         )
+        self._chk_linewrap = Checkbutton(
+            self._frm_basic,
+            text=_("Wrap"),
+            variable=self._linewrap,
+            state=NORMAL,
+        )
         self._lbl_outtypes = Label(
             self._frm_basic, text=_("RINEX Output File Types and Data Sources:")
         )
@@ -298,6 +305,18 @@ class RINEXDialog(ToplevelDialog):
             state=READONLY,
             repeatdelay=1000,
             repeatinterval=1000,
+        )
+        self._lbl_starttime = Label(
+            self._frm_basic,
+            text=_("Approximate Start Time of RTCM Data (± 3.5 days):"),
+            anchor=W,
+        )
+        self._ent_starttime = Entry(
+            self._frm_basic,
+            width=20,
+            textvariable=self._starttime,
+            state=NORMAL,
+            relief="sunken",
         )
         self._lbl_gnsstypes = Label(self._frm_basic, text=_("GNSS Constellations:"))
         self._chk_rxgps = Checkbutton(
@@ -540,18 +559,6 @@ class RINEXDialog(ToplevelDialog):
         self._lbl_comments = Label(
             self._frm_advanced, text=_("User Comments:"), anchor=W
         )
-        self._lbl_starttime = Label(
-            self._frm_advanced,
-            text=_("Approximate Start Time of RTCM 3 Data:"),
-            anchor=W,
-        )
-        self._ent_starttime = Entry(
-            self._frm_advanced,
-            width=20,
-            textvariable=self._starttime,
-            state=NORMAL,
-            relief="sunken",
-        )
         self._entcomments = []
         for cvar in self._usercommentvar:
             self._entcomments.append(
@@ -582,9 +589,10 @@ class RINEXDialog(ToplevelDialog):
             column=0, row=3, columnspan=7, padx=3, sticky=EW
         )
         self._lbl_rinexver.grid(column=0, row=4, padx=3, columnspan=2, sticky=W)
-        self._spn_rinexver.grid(column=2, row=4, padx=3, columnspan=2, sticky=W)
-        self._lbl_numformat.grid(column=4, row=4, padx=3, sticky=W)
-        self._spn_numformat.grid(column=5, row=4, padx=3, sticky=W)
+        self._spn_rinexver.grid(column=2, row=4, padx=3, columnspan=1, sticky=W)
+        self._lbl_numformat.grid(column=3, row=4, padx=3, sticky=W)
+        self._spn_numformat.grid(column=4, row=4, padx=3, sticky=W)
+        self._chk_linewrap.grid(column=5, row=4, padx=3, sticky=W)
         self._lbl_country.grid(column=4, row=4, padx=3, sticky=W)
         self._ent_country.grid(column=5, row=4, padx=3, sticky=W)
         self._lbl_outtypes.grid(column=0, row=5, columnspan=7, padx=3, sticky=W)
@@ -594,30 +602,32 @@ class RINEXDialog(ToplevelDialog):
         self._spn_obssource.grid(column=0, row=7, padx=3, columnspan=2, sticky=W)
         self._spn_navsource.grid(column=2, row=7, padx=3, columnspan=2, sticky=W)
         self._spn_metsource.grid(column=4, row=7, padx=3, columnspan=2, sticky=W)
-        self._lbl_gnsstypes.grid(column=0, row=8, columnspan=7, padx=3, sticky=W)
-        self._chk_rxgps.grid(column=0, row=9, padx=3, sticky=W)
-        self._chk_rxsbas.grid(column=1, row=9, padx=3, sticky=W)
-        self._chk_rxgalileo.grid(column=2, row=9, padx=3, sticky=W)
-        self._chk_rxbeidou.grid(column=3, row=9, padx=3, sticky=W)
-        self._chk_rxqzss.grid(column=4, row=9, padx=3, sticky=W)
-        self._chk_rxglonass.grid(column=5, row=9, padx=3, sticky=W)
-        self._chk_rxnavic.grid(column=6, row=9, padx=3, sticky=W)
-        self._lbl_obstypes.grid(column=0, row=10, columnspan=7, padx=3, sticky=W)
-        self._ent_obstypes.grid(column=0, row=11, columnspan=7, padx=3, sticky=EW)
+        # self._lbl_starttime.grid(column=0, row=8, columnspan=3, padx=3, sticky=W)
+        # self._ent_starttime.grid(column=3, row=8, columnspan=3, padx=3, sticky=W)
+        self._lbl_gnsstypes.grid(column=0, row=9, columnspan=7, padx=3, sticky=W)
+        self._chk_rxgps.grid(column=0, row=10, padx=3, sticky=W)
+        self._chk_rxsbas.grid(column=1, row=10, padx=3, sticky=W)
+        self._chk_rxgalileo.grid(column=2, row=10, padx=3, sticky=W)
+        self._chk_rxbeidou.grid(column=3, row=10, padx=3, sticky=W)
+        self._chk_rxqzss.grid(column=4, row=10, padx=3, sticky=W)
+        self._chk_rxglonass.grid(column=5, row=10, padx=3, sticky=W)
+        self._chk_rxnavic.grid(column=6, row=10, padx=3, sticky=W)
+        self._lbl_obstypes.grid(column=0, row=11, columnspan=7, padx=3, sticky=W)
+        self._ent_obstypes.grid(column=0, row=12, columnspan=7, padx=3, sticky=EW)
 
-        self._lbl_svcodes.grid(column=0, row=12, columnspan=7, padx=3, sticky=W)
-        self._ent_svcodes.grid(column=0, row=13, columnspan=7, padx=3, sticky=EW)
+        self._lbl_svcodes.grid(column=0, row=13, columnspan=7, padx=3, sticky=W)
+        self._ent_svcodes.grid(column=0, row=14, columnspan=7, padx=3, sticky=EW)
 
-        self._lbl_corr.grid(column=0, row=14, columnspan=2, padx=3, sticky=W)
-        self._chk_timecorr.grid(column=2, row=14, padx=3, sticky=W)
-        self._chk_ionocorr.grid(column=3, row=14, padx=3, sticky=W)
-        self._pgb_elapsed.grid(column=0, row=15, columnspan=7, padx=3, sticky=EW)
+        self._lbl_corr.grid(column=0, row=15, columnspan=2, padx=3, sticky=W)
+        self._chk_timecorr.grid(column=2, row=15, padx=3, sticky=W)
+        self._chk_ionocorr.grid(column=3, row=15, padx=3, sticky=W)
+        self._pgb_elapsed.grid(column=0, row=16, columnspan=7, padx=3, sticky=EW)
         ttk.Separator(self._frm_basic).grid(
-            column=0, row=15, columnspan=7, padx=3, sticky=EW
+            column=0, row=16, columnspan=7, padx=3, sticky=EW
         )
-        self._lbl_outputs.grid(column=0, row=16, columnspan=7, padx=3, pady=1, sticky=W)
+        self._lbl_outputs.grid(column=0, row=17, columnspan=7, padx=3, pady=1, sticky=W)
         for i, lbl in enumerate(self._lbl_output_labels.values()):
-            lbl.grid(column=0, row=17 + i, columnspan=7, padx=3, pady=1, sticky=EW)
+            lbl.grid(column=0, row=18 + i, columnspan=7, padx=3, pady=1, sticky=EW)
 
         self._lbl_marker.grid(column=0, row=0, columnspan=5, padx=3, sticky=W)
         self._ent_markernum.grid(column=0, row=1, padx=3, sticky=W)
@@ -638,11 +648,9 @@ class RINEXDialog(ToplevelDialog):
         self._lbl_country.grid(column=3, row=8, columnspan=2, padx=3, sticky=W)
         self._ent_observer.grid(column=0, row=9, columnspan=3, padx=3, sticky=EW)
         self._ent_country.grid(column=3, row=9, padx=3, sticky=W)
-        self._lbl_starttime.grid(column=0, row=10, columnspan=2, padx=3, sticky=W)
-        self._ent_starttime.grid(column=2, row=10, columnspan=2, padx=3, sticky=W)
-        self._lbl_comments.grid(column=0, row=11, columnspan=5, padx=3, sticky=W)
+        self._lbl_comments.grid(column=0, row=10, columnspan=5, padx=3, sticky=W)
         for i, ec in enumerate(self._entcomments):
-            ec.grid(column=0, row=12 + i, columnspan=5, padx=3, sticky=EW)
+            ec.grid(column=0, row=11 + i, columnspan=5, padx=3, sticky=EW)
 
         for col in range(7):  # make columns equal width
             self._frm_basic.grid_columnconfigure(col, weight=1, uniform="col")
@@ -676,7 +684,7 @@ class RINEXDialog(ToplevelDialog):
             self._ent_station.grid(
                 column=0, row=startrow + 6, columnspan=5, padx=3, sticky=EW
             )
-            self._chk_eopcorr.grid(column=4, row=14, padx=3, sticky=W)
+            self._chk_eopcorr.grid(column=4, row=15, padx=3, sticky=W)
         else:
             self._chk_timecorr["text"] = "Time"
             self._chk_ionocorr["text"] = "Iono"
@@ -694,6 +702,7 @@ class RINEXDialog(ToplevelDialog):
         """
 
         self._rinexver.trace_add(TRACEMODE_WRITE, self._on_update_rinexver)
+        self._obssource.trace_add(TRACEMODE_WRITE, self._on_update_obssource)
         for setting in (
             self._rinexobs,
             self._rinexnav,
@@ -736,11 +745,12 @@ class RINEXDialog(ToplevelDialog):
         self._timecorrflag.set(1)
         self._ionocorrflag.set(1)
         self._eopcorrflag.set(1)
+        self._linewrap.set(1)
         rcvrname = self.__app.gnss_status.version_data.get("hwversion", NA)
         self._rcvrname.set("" if rcvrname == NA else rcvrname)
         rcvrversion = self.__app.gnss_status.version_data.get("fwversion", NA)
         self._rcvrversion.set("" if rcvrversion == NA else rcvrversion)
-        self._starttime.set(datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%z"))
+        self._starttime.set(datetime.now(timezone.utc).isoformat(timespec="seconds"))
         self.set_controls(self._status)
 
     def _on_update_rinexver(self, var, index, mode):  # pylint: disable=unused-argument
@@ -749,6 +759,18 @@ class RINEXDialog(ToplevelDialog):
         """
 
         self._do_layout_rinex4(self._rinexver.get() >= "4.00", 12 + USERCOMMENTS)
+
+    def _on_update_obssource(self, var, index, mode):  # pylint: disable=unused-argument
+        """
+        Update Observation data source.
+        """
+
+        if self._obssource.get() == RTCM3:
+            self._lbl_starttime.grid(column=0, row=8, columnspan=4, padx=3, sticky=W)
+            self._ent_starttime.grid(column=4, row=8, columnspan=3, padx=3, sticky=W)
+        else:
+            self._lbl_starttime.grid_forget()
+            self._ent_starttime.grid_forget()
 
     def _on_update_config(self, var, index, mode):  # pylint: disable=unused-argument
         """
@@ -869,13 +891,13 @@ class RINEXDialog(ToplevelDialog):
         """
         Validate start time.
 
-        :param str val: datetime in format "%Y%m%d%H%M%S%z"
+        :param str val: datetime in ISO 8601 format
         :return: Valid/Invalid
         :rtype: bool
         """
 
         try:
-            datetime.strptime(val, "%Y%m%d%H%M%S%z")
+            datetime.fromisoformat(val)
             return True
         except ValueError:
             return False
@@ -904,6 +926,7 @@ class RINEXDialog(ToplevelDialog):
 
             rinex_version = self._rinexver.get()
             numformat = self._numformat.get()
+            linewrap = self._linewrap.get()
             rinex_types = ()
             if self._rinexobs.get():
                 rinex_types += (OBS,)
@@ -1004,6 +1027,7 @@ class RINEXDialog(ToplevelDialog):
                 station=station,
                 country=country,
                 numformat=numformat,
+                linewrap=linewrap,
                 **kwargs,
             )
             self._stopevent.clear()

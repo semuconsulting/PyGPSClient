@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyGPSClient VERSION\n"
 "Report-Msgid-Bugs-To: semuadmin@semuconsulting.com\n"
-"POT-Creation-Date: 2026-12-20 09:49+0000\n"
+"POT-Creation-Date: 2026-12-21 15:01+0000\n"
 "PO-Revision-Date: 2026-11-20 15:06+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: src/pygpsclient/about_dialog.py:84
 msgid "Function unavailable under Homebrew"
@@ -706,136 +706,141 @@ msgstr "记录"
 msgid "Unknown device"
 msgstr "未知的设备"
 
-#: src/pygpsclient/rinex_dialog.py:190
+#: src/pygpsclient/rinex_dialog.py:191
 msgid "GNSS Binary Data Log File:"
 msgstr "GNSS 二进制数据日志文件:"
 
-#: src/pygpsclient/rinex_dialog.py:229
+#: src/pygpsclient/rinex_dialog.py:230
 msgid "RINEX Version:"
 msgstr "RINEX 版本:"
 
-#: src/pygpsclient/rinex_dialog.py:240
+#: src/pygpsclient/rinex_dialog.py:241
 msgid "Exponent Format:"
 msgstr "指数格式:"
 
-#: src/pygpsclient/rinex_dialog.py:252
+#: src/pygpsclient/rinex_dialog.py:254
+msgid "Wrap"
+msgstr "换行"
+
+#: src/pygpsclient/rinex_dialog.py:259
 msgid "RINEX Output File Types and Data Sources:"
 msgstr "RINEX 输出文件类型和数据源:"
 
-#: src/pygpsclient/rinex_dialog.py:302
+#: src/pygpsclient/rinex_dialog.py:311
+#, fuzzy
+msgid "Approximate Start Time of RTCM Data (± 3.5 days):"
+msgstr "RTCM 数据的大致启动时间（± 3.5 天):"
+
+#: src/pygpsclient/rinex_dialog.py:321
 msgid "GNSS Constellations:"
 msgstr "GNSS 星座:"
 
-#: src/pygpsclient/rinex_dialog.py:366
+#: src/pygpsclient/rinex_dialog.py:385
 msgid "Observation Codes (comma-separated, blank for ALL):"
 msgstr "观察代码（以逗号分隔，留空表示“全部”）:"
 
-#: src/pygpsclient/rinex_dialog.py:376
+#: src/pygpsclient/rinex_dialog.py:395
 msgid "Satellite (PRN) Codes (comma-separated, blank for ALL):"
 msgstr "卫星 (PRN) 代码（以逗号分隔，留空表示全部）:"
 
-#: src/pygpsclient/rinex_dialog.py:391
+#: src/pygpsclient/rinex_dialog.py:410
 msgid "Output files and process counts:"
 msgstr "输出文件和处理计数:"
 
-#: src/pygpsclient/rinex_dialog.py:401
+#: src/pygpsclient/rinex_dialog.py:420
 msgid "Marker Number / Name / Type:"
 msgstr "标记编号/名称/类型:"
 
-#: src/pygpsclient/rinex_dialog.py:428
+#: src/pygpsclient/rinex_dialog.py:447
 msgid "Antenna Number / Type:"
 msgstr "天线编号/类型:"
 
-#: src/pygpsclient/rinex_dialog.py:445
+#: src/pygpsclient/rinex_dialog.py:464
 msgid "Antenna Delta H / E / D:"
 msgstr "天线Delta H / E / D:"
 
-#: src/pygpsclient/rinex_dialog.py:469
+#: src/pygpsclient/rinex_dialog.py:488
 msgid "Receiver Number / Name / Version:"
 msgstr "接收器编号/名称/版本:"
 
-#: src/pygpsclient/rinex_dialog.py:493
+#: src/pygpsclient/rinex_dialog.py:512
 msgid "Observer / Agency:"
 msgstr "观察员/机构:"
 
-#: src/pygpsclient/rinex_dialog.py:502
+#: src/pygpsclient/rinex_dialog.py:521
 msgid "Country Code:"
 msgstr "è®¾å®é»è®¤è´è°¢åçæ"
 
-#: src/pygpsclient/rinex_dialog.py:511
+#: src/pygpsclient/rinex_dialog.py:530
 msgid "Digital Object Identifier:"
 msgstr "Digital Object IdentifierQuery"
 
-#: src/pygpsclient/rinex_dialog.py:521
+#: src/pygpsclient/rinex_dialog.py:540
 msgid "License of Use:"
 msgstr "使用许可:"
 
-#: src/pygpsclient/rinex_dialog.py:531
+#: src/pygpsclient/rinex_dialog.py:550
 msgid "Station Metadata:"
 msgstr "站点元数据:"
 
-#: src/pygpsclient/rinex_dialog.py:541
+#: src/pygpsclient/rinex_dialog.py:560
 msgid "User Comments:"
 msgstr "用户备注: "
 
-#: src/pygpsclient/rinex_dialog.py:545
-msgid "Approximate Start Time of RTCM 3 Data:"
-msgstr "RTCM 3 数据的大致开始时间:"
-
-#: src/pygpsclient/rinex_dialog.py:777
+#: src/pygpsclient/rinex_dialog.py:799
 msgid "Processing"
 msgstr "工艺"
 
-#: src/pygpsclient/rinex_dialog.py:816
+#: src/pygpsclient/rinex_dialog.py:838
 msgid "Validating"
 msgstr "验证中"
 
-#: src/pygpsclient/rinex_dialog.py:828
+#: src/pygpsclient/rinex_dialog.py:850
 msgid "invalid; contains 0 records"
 msgstr "无效；包含 0 条记录"
 
-#: src/pygpsclient/rinex_dialog.py:833
+#: src/pygpsclient/rinex_dialog.py:855
 #, python-brace-format
 msgid "{} validated; {:,} records"
 msgstr "{}已验证；{:,}条记录"
 
-#: src/pygpsclient/rinex_dialog.py:902
+#: src/pygpsclient/rinex_dialog.py:924
 msgid "Invalid Parameters"
 msgstr "无效的参数"
 
-#: src/pygpsclient/rinex_dialog.py:916
+#: src/pygpsclient/rinex_dialog.py:939
 msgid "Select at least one RINEX output type"
 msgstr "请至少选择一种 RINEX 输出类型"
 
-#: src/pygpsclient/rinex_dialog.py:937
+#: src/pygpsclient/rinex_dialog.py:960
 msgid "Select at least one GNSS"
 msgstr "至少选择一个。"
 
-#: src/pygpsclient/rinex_dialog.py:1024
+#: src/pygpsclient/rinex_dialog.py:1048
 msgid "Conversion Failed"
 msgstr "兑换失败"
 
-#: src/pygpsclient/rinex_dialog.py:1057
+#: src/pygpsclient/rinex_dialog.py:1081
 msgid "Conversion successful"
 msgstr "转换成功"
 
-#: src/pygpsclient/rinex_dialog.py:1059
+#: src/pygpsclient/rinex_dialog.py:1083
 msgid "No usable information in input"
 msgstr "输入中没有可用信息"
 
-#: src/pygpsclient/rinex_dialog.py:1063
+#: src/pygpsclient/rinex_dialog.py:1087
 msgid "Output files and process counts"
 msgstr "输出文件和处理计数"
 
-#: src/pygpsclient/rinex_dialog.py:1067
+#: src/pygpsclient/rinex_dialog.py:1091
 msgid "Conversion cancelled"
 msgstr "转换已取消"
 
-#: src/pygpsclient/rinex_dialog.py:1069
+#: src/pygpsclient/rinex_dialog.py:1093
 msgid "No parsable records in input"
 msgstr "输入中没有可解析的记录"
 
-#: src/pygpsclient/rinex_dialog.py:1071
+#: src/pygpsclient/rinex_dialog.py:1095
 msgid "Conversion failed - see log"
 msgstr "转换失败 - 请参阅日志"
 

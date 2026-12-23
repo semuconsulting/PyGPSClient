@@ -441,14 +441,19 @@ The RINEX Conversion Dialog supports the conversion of raw observation, navigati
 
 **Pre-Requisites:**
 
-1. A previously-saved binary datalog containing raw observation (UBX RXM-RAWX), navigation (UBX RXM-SFRBX) and/or meteorology (NMEA) data or RTCM3 ephemerides (1019, 1020, 1041-1046) messages. A suitable datalog can be recorded using PyGPSClient's [binary datalogging](#datalog) facility. **NB**: The file should contain at least 15-30 minutes of continuous data.
+1. A previously-saved binary datalog containing:
+   - observation data in the form of RTCM3 MSM messages (1074-1137) or UBX RXM-RAW(X) messages. If using RTCM3 MSM data, a nominal start date must be provided representing the approximate start date of the RTCM3 data stream to the nearest week.
+   - navigation data in the form of RTCM3 Ephemerides messages (1019, 1020, 1041-1046) or UBX RXM-SFRBX subframe messages.
+   - meteorological data in the form of NMEA MWD (wind speed & direction) and/or XDR (transducer) messages.
+
+   A suitable datalog can be recorded using PyGPSClient's [binary datalogging](#datalog) facility. **NB**: The file should contain at least 15-30 minutes of continuous data.
 
 **Instructions:**
 
 1. Click the ![folder icon](https://github.com/semuconsulting/PyGPSClient/blob/main/src/pygpsclient/resources/iconmonstr-folder-18-24.png?raw=true) to select the required binary datalog file.
 2. Select the required RINEX protocol version (3.05 or 4.02).
 3. Select the required RINEX output file types - O observation, N navigation or M meteorology.
-4. Select the datasource for each RINEX output type e.g. UBX (u-blox), RTCM3, NMEA 0183.
+4. Select the datasource for each RINEX output type e.g. rtcm3, u-blox, nmea.
 5. (Optional) Select the GNSS to be included e.g. GPS, GAL, BDS, etc.
 6. (Optional) Select the RINEX observation (frequency / signal) codes to be included e.g. 1C, 2L, 5I, etc.
 7. (Optional) Select the RINEX GNSS/SV (satellite) codes to be included e.g. G11, E03, C23, etc.
