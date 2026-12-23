@@ -1,5 +1,9 @@
 # PyGPSClient Release Notes
 
+### RELEASE 1.8.3
+
+1. Minor enhancements to RINEX conversion dialog.
+
 ### RELEASE 1.8.2
 
 1. Fixes issue with ACK-NAK rejection if preset commands are in quick succession. Added slightly longer pause between multiple UBX preset commands in UBX Configuration panel (*FYI for some reason this appeared to affect u-blox HPG 2.12 more than previous firmware*).

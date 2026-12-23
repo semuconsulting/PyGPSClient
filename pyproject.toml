@@ -63,8 +63,8 @@ classifiers = [
 dependencies = [
     "certifi>=2026.0.0",
     "pillow>=12.0.0",
-    "pygnssutils>=1.3.3",
-    "pynmeagps>=1.2.1",
+    "pygnssutils>=1.3.4",
+    "pynmeagps>=1.2.3",
     "pyqgc>=1.0.1",
     "pyrtcm>=1.2.4",
     "pysbf2>=1.0.7",
@@ -86,7 +86,7 @@ repository = "https://github.com/semuconsulting/PyGPSClient"
 changelog = "https://github.com/semuconsulting/PyGPSClient/blob/main/RELEASE_NOTES.md"
 
 [dependency-groups]
-optional = ["rasterio", "psutil", "cryptography>=45.0.0"]
+optional = ["rasterio", "cryptography>=45.0.0"]
 build = [
     "awscli",
     "Babel",

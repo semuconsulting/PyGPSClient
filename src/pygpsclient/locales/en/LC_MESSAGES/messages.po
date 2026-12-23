@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyGPSClient VERSION\n"
 "Report-Msgid-Bugs-To: semuadmin@semuconsulting.com\n"
-"POT-Creation-Date: 2026-12-20 09:49+0000\n"
+"POT-Creation-Date: 2026-12-21 15:01+0000\n"
 "PO-Revision-Date: 2026-11-16 09:59+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: src/pygpsclient/about_dialog.py:84
 msgid "Function unavailable under Homebrew"
@@ -692,136 +692,140 @@ msgstr ""
 msgid "Unknown device"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:190
+#: src/pygpsclient/rinex_dialog.py:191
 msgid "GNSS Binary Data Log File:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:229
+#: src/pygpsclient/rinex_dialog.py:230
 msgid "RINEX Version:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:240
+#: src/pygpsclient/rinex_dialog.py:241
 msgid "Exponent Format:"
 msgstr "Exp Format:"
 
-#: src/pygpsclient/rinex_dialog.py:252
+#: src/pygpsclient/rinex_dialog.py:254
+msgid "Wrap"
+msgstr ""
+
+#: src/pygpsclient/rinex_dialog.py:259
 msgid "RINEX Output File Types and Data Sources:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:302
+#: src/pygpsclient/rinex_dialog.py:311
+msgid "Approximate Start Time of RTCM Data (± 3.5 days):"
+msgstr "Approx Start Time of RTCM Data (± 3.5 days):"
+
+#: src/pygpsclient/rinex_dialog.py:321
 msgid "GNSS Constellations:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:366
+#: src/pygpsclient/rinex_dialog.py:385
 msgid "Observation Codes (comma-separated, blank for ALL):"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:376
+#: src/pygpsclient/rinex_dialog.py:395
 msgid "Satellite (PRN) Codes (comma-separated, blank for ALL):"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:391
+#: src/pygpsclient/rinex_dialog.py:410
 msgid "Output files and process counts:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:401
+#: src/pygpsclient/rinex_dialog.py:420
 msgid "Marker Number / Name / Type:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:428
+#: src/pygpsclient/rinex_dialog.py:447
 msgid "Antenna Number / Type:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:445
+#: src/pygpsclient/rinex_dialog.py:464
 msgid "Antenna Delta H / E / D:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:469
+#: src/pygpsclient/rinex_dialog.py:488
 msgid "Receiver Number / Name / Version:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:493
+#: src/pygpsclient/rinex_dialog.py:512
 msgid "Observer / Agency:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:502
+#: src/pygpsclient/rinex_dialog.py:521
 msgid "Country Code:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:511
+#: src/pygpsclient/rinex_dialog.py:530
 msgid "Digital Object Identifier:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:521
+#: src/pygpsclient/rinex_dialog.py:540
 msgid "License of Use:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:531
+#: src/pygpsclient/rinex_dialog.py:550
 msgid "Station Metadata:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:541
+#: src/pygpsclient/rinex_dialog.py:560
 msgid "User Comments:"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:545
-msgid "Approximate Start Time of RTCM 3 Data:"
-msgstr ""
-
-#: src/pygpsclient/rinex_dialog.py:777
+#: src/pygpsclient/rinex_dialog.py:799
 msgid "Processing"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:816
+#: src/pygpsclient/rinex_dialog.py:838
 msgid "Validating"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:828
+#: src/pygpsclient/rinex_dialog.py:850
 msgid "invalid; contains 0 records"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:833
+#: src/pygpsclient/rinex_dialog.py:855
 #, python-brace-format
 msgid "{} validated; {:,} records"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:902
+#: src/pygpsclient/rinex_dialog.py:924
 msgid "Invalid Parameters"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:916
+#: src/pygpsclient/rinex_dialog.py:939
 msgid "Select at least one RINEX output type"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:937
+#: src/pygpsclient/rinex_dialog.py:960
 msgid "Select at least one GNSS"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:1024
+#: src/pygpsclient/rinex_dialog.py:1048
 msgid "Conversion Failed"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:1057
+#: src/pygpsclient/rinex_dialog.py:1081
 msgid "Conversion successful"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:1059
+#: src/pygpsclient/rinex_dialog.py:1083
 msgid "No usable information in input"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:1063
+#: src/pygpsclient/rinex_dialog.py:1087
 msgid "Output files and process counts"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:1067
+#: src/pygpsclient/rinex_dialog.py:1091
 msgid "Conversion cancelled"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:1069
+#: src/pygpsclient/rinex_dialog.py:1093
 msgid "No parsable records in input"
 msgstr ""
 
-#: src/pygpsclient/rinex_dialog.py:1071
+#: src/pygpsclient/rinex_dialog.py:1095
 msgid "Conversion failed - see log"
 msgstr ""
 
